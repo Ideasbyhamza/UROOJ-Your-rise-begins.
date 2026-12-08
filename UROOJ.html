@@ -2215,6 +2215,40 @@
       .card,.settings-card,.progress-card,.challenge-card { padding:14px; }
     }
 
+  
+    /* Consistent layout and action placement. */
+    .auth-overlay { display:grid; place-items:center; overflow:auto; background:var(--bg-page,var(--bg-subtle)); padding:24px 16px; }
+    .auth-card { margin:auto; width:min(100%,380px); text-align:center; padding:28px 24px; }
+    .auth-brand { flex-direction:column; justify-content:center; gap:8px; margin-bottom:24px; }
+    .auth-brand .brand-mark { width:48px; height:48px; font-size:28px; }
+    .auth-header { text-align:center; margin-bottom:20px; }
+    .auth-card .btn-google,.auth-card .btn-primary { width:100%; min-height:48px; justify-content:center; }
+    .auth-footer-note { margin-top:20px; }
+    .card-title { font-size:calc(16px * var(--font-scale)); line-height:1.35; }
+    .composer-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .composer-heading h2 { margin:0; }
+    .composer-toggle { min-height:44px; padding:8px 14px; border-radius:10px; font-weight:600; background:var(--brand-primary); color:var(--brand-on-primary,#fff); border:0; }
+    .composer-heading:has(+ .composer-body.hidden) { margin-bottom:0; }
+    .composer-body { min-width:0; }
+    .composer-body .btn-add { min-height:44px; }
+    .presets-strip { margin-top:16px; }
+    .presets-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:8px; }
+    .preset-chip { width:100%; min-width:0; text-align:left; }
+    @media(max-width:720px) {
+      .app-shell { padding-bottom:calc(90px + env(safe-area-inset-bottom)); }
+      .workspace-nav { position:fixed; bottom:0; left:0; right:0; z-index:50; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:var(--bg-card); border-top:1px solid var(--border-subtle); border-radius:0; }
+      .workspace-tab { flex-direction:column; gap:4px; min-height:48px; }
+      .workspace-tab svg { width:19px; height:19px; }
+      .schedule-toolbar { display:flex; flex-direction:column; align-items:stretch; }
+      .segmented-control { width:100%; }
+      .filter-tab { flex:1; justify-content:center; }
+      .toolbar-actions { display:flex; justify-content:space-between; }
+      .toolbar-actions button { min-height:40px; }
+      .toast-banner { bottom:calc(80px + env(safe-area-inset-bottom)); }
+      .composer-heading { gap:8px; }
+      .composer-toggle { flex-shrink:0; }
+    }
+
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2397,7 +2431,7 @@
 
       <!-- Add Task Panel -->
       <section class="card add-task-card" aria-label="Add new scheduled task">
-        <form id="addTaskForm" class="add-task-form" novalidate>
+        <div class="composer-heading"><h2 class="card-title">Today's tasks</h2><button type="button" class="composer-toggle" aria-expanded="false" aria-controls="addTaskFormBody">+ Add task</button></div><div id="addTaskFormBody" class="composer-body hidden"><form id="addTaskForm" class="add-task-form" novalidate>
           <div class="field-col field-title">
             <label for="taskTitleInput">Task Description</label>
             <input
@@ -2440,7 +2474,7 @@
             </svg>
             <span>Add Task</span>
           </button>
-        </form>
+        </form></div>
       </section>
 
       <!-- Schedule List & Segmented Filters -->
@@ -2493,7 +2527,7 @@
             </svg>
           </div>
           <h3 id="emptyStateTitle" class="empty-title">Your schedule is clear</h3>
-          <p id="emptyStateDesc" class="empty-desc">Add your first task above or load your default daily routine to structure your day.</p>
+          <p id="emptyStateDesc" class="empty-desc">Add a task or load your default routine.</p>
         </div>
       </section>
     </div>
@@ -2511,7 +2545,7 @@
 
       <!-- Create Custom or Preset Challenge Card -->
       <section class="card add-task-card">
-        <form id="addChallengeForm" class="challenge-creator-form" novalidate>
+        <div class="composer-heading"><h2 class="card-title">New challenge</h2><button type="button" class="composer-toggle" aria-expanded="false" aria-controls="addChallengeFormBody">+ Add challenge</button></div><div id="addChallengeFormBody" class="composer-body hidden"><form id="addChallengeForm" class="challenge-creator-form" novalidate>
           <div class="field-col field-title">
             <label for="challengeTitleInput">Challenge Goal</label>
             <input
@@ -2561,7 +2595,7 @@
             </svg>
             <span>Start Challenge</span>
           </button>
-        </form>
+        </form></div>
 
         <!-- Quick-Start Universal Presets -->
         <div class="presets-strip">
@@ -2650,7 +2684,7 @@
           </button>
         </div>
 
-        <form id="addDefaultTaskForm" class="default-task-form" novalidate>
+        <div class="composer-heading"><h2 class="card-title">Default routine</h2><button type="button" class="composer-toggle" aria-expanded="false" aria-controls="addDefaultTaskFormBody">+ Add task</button></div><div id="addDefaultTaskFormBody" class="composer-body hidden"><form id="addDefaultTaskForm" class="default-task-form" novalidate>
           <div class="field-col field-title">
             <label for="defaultTaskTitleInput">Default Task Title</label>
             <input
@@ -2685,7 +2719,7 @@
           <button type="submit" class="btn-add">
             <span>Save Default</span>
           </button>
-        </form>
+        </form></div>
 
         <ul id="defaultTasksList" class="default-tasks-list"></ul>
       </section>
@@ -3732,6 +3766,15 @@
          8. EVENT BINDINGS & INITIALIZATION
          ====================================================================== */
       function bindEvents() {
+        document.querySelectorAll('.composer-toggle').forEach(button => {
+          const panel = document.getElementById(button.getAttribute('aria-controls'));
+          button.addEventListener('click', () => {
+            const open = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !open);
+            button.setAttribute('aria-expanded', String(open));
+            if (open) panel.querySelector('input')?.focus();
+          });
+        });
         // Google Sign-In & Guest Mode Flow
         els.googleSignInBtn.addEventListener('click', openGoogleAccountChooser);
         els.guestModeBtn.addEventListener('click', enterAsGuest);
