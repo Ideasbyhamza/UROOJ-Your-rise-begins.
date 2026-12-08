@@ -1,0 +1,3752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence — Daily Schedule & Focus</title>
+  <!-- Browser Tab Favicon & Mobile Home Screen Shortcut Icon: Bold Big "C" on Plain White Background -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFFFFF'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Inter,Segoe UI,Roboto,sans-serif' font-size='42' font-weight='800' fill='%230F172A'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFFFFF'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Inter,Segoe UI,Roboto,sans-serif' font-size='42' font-weight='800' fill='%230F172A'%3EC%3C/text%3E%3C/svg%3E" />
+  <meta name="application-name" content="Cadence" />
+  <meta name="apple-mobile-web-app-title" content="Cadence" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      /* Surfaces & Borders (Light Mode Default) */
+      --bg-canvas: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: #F8FAFC;
+      --bg-completed-item: #FAFAF9;
+      --bg-overlay: rgba(248, 250, 252, 0.85);
+      --border-subtle: #E2E8F0;
+      --border-divider: #F1F5F9;
+      --border-hover: #CBD5E1;
+
+      /* Typography Colors */
+      --text-primary: #0F172A;
+      --text-secondary: #64748B;
+      --text-muted: #94A3B8;
+      /* Dynamic Brand / Primary Action (Monochrome Black & White Default) */
+      --brand-primary: #0F172A;
+      --brand-hover: #1E293B;
+      --brand-secondary: #334155;
+      --brand-soft: rgba(15, 23, 42, 0.08);
+      --brand-ring: rgba(15, 23, 42, 0.16);
+      --brand-shadow: rgba(15, 23, 42, 0.18);
+      --brand-on-primary: #FFFFFF;
+
+      /* Semantic Status Colors */
+      --emerald-text: #059669;
+      --emerald-accent: #10B981;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --amber-text: #D97706;
+      --amber-accent: #F59E0B;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --rose-text: #E11D48;
+      --rose-accent: #F43F5E;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+
+      --slate-text: #475569;
+      --slate-accent: #64748B;
+      --slate-bg: #F8FAFC;
+      --slate-border: #E2E8F0;
+
+      /* Streak Badge */
+      --streak-bg: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      --streak-border: #FDE68A;
+      --streak-text: #B45309;
+
+      /* Geometry & Elevation */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 15px -3px rgba(15, 23, 42, 0.03);
+      --shadow-modal: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Typography & Scaling */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-scale: 1;
+    }
+
+    /* Dark Mode Theme Overrides */
+    [data-theme="dark"] {
+      --bg-canvas: #0B0F19;
+      --bg-card: #111827;
+      --bg-subtle: #1E293B;
+      --bg-hover: #1E293B;
+      --border-subtle: #1F2937;
+      --border-divider: #1E293B;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --emerald-text: #34D399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.28);
+
+      --amber-text: #FBBF24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.28);
+
+      --rose-text: #FB7185;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.28);
+
+      --slate-text: #CBD5E1;
+      --slate-bg: rgba(100, 116, 139, 0.16);
+      --slate-border: rgba(100, 116, 139, 0.3);
+
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 10px 15px -3px rgba(0, 0, 0, 0.25);
+      --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Accent Color Themes */
+    [data-accent="monochrome"] {
+      --brand-primary: #0F172A;
+      --brand-hover: #1E293B;
+      --brand-soft: rgba(15, 23, 42, 0.08);
+      --brand-ring: rgba(15, 23, 42, 0.16);
+      --brand-on-primary: #FFFFFF;
+    }
+    [data-theme="dark"][data-accent="monochrome"] {
+      --brand-primary: #FFFFFF;
+      --brand-hover: #E2E8F0;
+      --brand-soft: rgba(255, 255, 255, 0.12);
+      --brand-ring: rgba(255, 255, 255, 0.24);
+      --brand-on-primary: #0F172A;
+    }
+    [data-accent="indigo"] {
+      --brand-primary: #4F46E5;
+      --brand-hover: #4338CA;
+      --brand-soft: rgba(79, 70, 229, 0.12);
+      --brand-ring: rgba(79, 70, 229, 0.22);
+      --brand-on-primary: #FFFFFF;
+    }
+    [data-accent="blue"] {
+      --brand-primary: #2563EB;
+      --brand-hover: #1D4ED8;
+      --brand-soft: rgba(37, 99, 235, 0.12);
+      --brand-ring: rgba(37, 99, 235, 0.22);
+      --brand-on-primary: #FFFFFF;
+    }
+    [data-accent="emerald"] {
+      --brand-primary: #059669;
+      --brand-hover: #047857;
+      --brand-soft: rgba(5, 150, 105, 0.12);
+      --brand-ring: rgba(5, 150, 105, 0.22);
+      --brand-on-primary: #FFFFFF;
+    }
+    [data-accent="violet"] {
+      --brand-primary: #7C3AED;
+      --brand-hover: #6D28D9;
+      --brand-soft: rgba(124, 58, 237, 0.12);
+      --brand-ring: rgba(124, 58, 237, 0.22);
+      --brand-on-primary: #FFFFFF;
+    }
+    [data-accent="rose"] {
+      --brand-primary: #E11D48;
+      --brand-hover: #BE123C;
+      --brand-soft: rgba(225, 29, 72, 0.12);
+      --brand-ring: rgba(225, 29, 72, 0.22);
+      --brand-on-primary: #FFFFFF;
+    }
+    [data-accent="amber"] {
+      --brand-primary: #D97706;
+      --brand-hover: #B45309;
+      --brand-soft: rgba(217, 119, 6, 0.12);
+      --brand-ring: rgba(217, 119, 6, 0.22);
+      --brand-on-primary: #FFFFFF;
+    }
+
+    /* Font Size Scaling */
+    [data-font-size="small"] { --font-scale: 0.92; }
+    [data-font-size="default"] { --font-scale: 1; }
+    [data-font-size="large"] { --font-scale: 1.09; }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.5;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(at 0% 0%, var(--brand-soft) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(15, 23, 42, 0.03) 0px, transparent 50%);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY UTILITY CLASSES
+       ========================================================================== */
+    .page-heading {
+      font-size: calc(clamp(24px, 3vw, 28px) * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .card-title {
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .micro-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    /* ==========================================================================
+       4. AUTHENTICATION OVERLAY & MODAL
+       ========================================================================== */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: overlayFadeIn 0.25s var(--ease-out) forwards;
+    }
+
+    @keyframes overlayFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      padding: 32px;
+      animation: modalScaleIn 0.3s var(--ease-spring) forwards;
+    }
+
+    @keyframes modalScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0F172A;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand-mark--header {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      font-size: 24px;
+    }
+
+    .header-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .auth-header {
+      margin-bottom: 24px;
+    }
+
+    .auth-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .auth-header p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Auth Mode Switcher */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .auth-tab {
+      height: 36px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      font-size: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input:hover {
+      border-color: var(--text-muted);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px var(--brand-ring);
+    }
+
+    .form-input.is-error {
+      border-color: var(--rose-accent);
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12);
+    }
+
+    .auth-error {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      color: var(--rose-text);
+      font-size: 13px;
+      font-weight: 500;
+      animation: shakeError 0.3s var(--ease-out);
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 42px;
+      padding: 0 18px;
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 1px 2px var(--brand-shadow);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      box-shadow: 0 4px 12px var(--brand-shadow);
+    }
+
+    .btn-secondary {
+      height: 38px;
+      padding: 0 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.925rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-hover);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      box-shadow: 0 4px 12px var(--brand-shadow);
+    }
+
+    .auth-footer-note {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-divider);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Google Sign-In Button & Account Chooser */
+    .btn-google {
+      width: 100%;
+      height: 44px;
+      padding: 0 16px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-google:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-hover);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .google-picker-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .google-account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .google-account-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .google-account-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-muted);
+    }
+
+    .google-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .google-account-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .google-account-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .google-account-email {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       5. MAIN APPLICATION LAYOUT
+       ========================================================================== */
+    .app-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      animation: appFadeIn 0.35s var(--ease-out);
+    }
+
+    @keyframes appFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Navigation & Header Bar */
+    .top-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .date-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .date-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Streak Badge */
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      user-select: none;
+    }
+
+    .streak-flame {
+      font-size: 15px;
+      line-height: 1;
+      display: inline-block;
+      animation: flamePulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    /* User Profile & Sign Out Pill */
+    .user-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 4px 6px 4px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+    }
+
+    .user-name-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      max-width: 120px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-signout {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-signout:hover {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+    }
+
+    /* ==========================================================================
+       5B. PRIMARY WORKSPACE NAVIGATION TABS
+       ========================================================================== */
+    .workspace-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .nav-tabs-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .workspace-tab {
+      flex: 1;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .workspace-tab:hover:not(.active) {
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    .workspace-tab.active {
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      box-shadow: 0 2px 6px var(--brand-ring);
+    }
+
+    .view-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      animation: appFadeIn 0.25s var(--ease-out);
+    }
+
+    /* ==========================================================================
+       6. PROGRESS CARD
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .progress-card {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-stats {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-stats strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand-primary);
+      border-radius: 999px;
+      transition: width 0.45s var(--ease-out), background 0.3s var(--ease-out);
+    }
+
+    .progress-fill.is-complete {
+      background: linear-gradient(90deg, var(--emerald-accent), #34D399);
+    }
+
+    /* ==========================================================================
+       7. ADD TASK FORM PANEL
+       ========================================================================== */
+    .add-task-card {
+      padding: 16px;
+    }
+
+    .add-task-form {
+      display: grid;
+      grid-template-columns: 1fr 142px 136px auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-col label {
+      font-size: 0.785rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .task-input {
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      font-size: 1rem;
+      color: var(--text-primary);
+      transition: all 0.2s var(--ease-out);
+      width: 100%;
+    }
+
+    .task-input:hover {
+      border-color: var(--text-muted);
+      background: var(--bg-card);
+    }
+
+    .task-input:focus {
+      outline: none;
+      background: var(--bg-card);
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px var(--brand-ring);
+    }
+
+    .task-input.input-shake {
+      border-color: var(--rose-accent);
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.14);
+      animation: shakeError 0.28s var(--ease-out);
+    }
+
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select-wrapper select {
+      appearance: none;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-secondary);
+    }
+
+    .btn-add {
+      height: 42px;
+      padding: 0 18px;
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px var(--brand-shadow);
+    }
+
+    .btn-add:hover {
+      background: var(--brand-hover);
+      box-shadow: 0 4px 12px var(--brand-shadow);
+    }
+
+    /* ==========================================================================
+       8. SCHEDULE LIST & FILTER CONTROLS
+       ========================================================================== */
+    .schedule-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .schedule-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Filter Control */
+    .segmented-control {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      gap: 4px;
+    }
+
+    .filter-tab {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-tab:hover:not(.active) {
+      color: var(--text-primary);
+    }
+
+    .filter-tab.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-count {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-tab.active .filter-count {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .btn-clear-completed {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+
+    .btn-clear-completed:hover {
+      background: var(--bg-card);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary-sm {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-primary);
+      background: var(--brand-soft);
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary-sm:hover {
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+    }
+
+    /* Task List Container */
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+      transition:
+        transform 0.2s var(--ease-out),
+        box-shadow 0.2s var(--ease-out),
+        border-color 0.2s var(--ease-out),
+        background-color 0.2s var(--ease-out),
+        opacity 0.22s var(--ease-out);
+      animation: taskSlideIn 0.24s var(--ease-out);
+    }
+
+    @keyframes taskSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .task-item:hover {
+      border-color: var(--text-muted);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .task-item.is-completed {
+      background: var(--bg-subtle);
+      border-color: var(--border-divider);
+      opacity: 0.85;
+    }
+
+    .task-item.is-removing {
+      opacity: 0;
+      transform: translateX(12px) scale(0.98);
+      pointer-events: none;
+    }
+
+    /* Task Left: Checkbox + Time */
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Custom Animated SVG Checkbox */
+    .task-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid var(--text-muted);
+      background: var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s var(--ease-spring);
+      position: relative;
+    }
+
+    .task-checkbox:hover {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .task-checkbox:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--brand-ring);
+    }
+
+    .task-checkbox svg {
+      width: 13px;
+      height: 13px;
+      stroke: #FFFFFF;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .task-checkbox svg path {
+      stroke-dasharray: 22;
+      stroke-dashoffset: 22;
+      transition: stroke-dashoffset 0.24s var(--ease-out) 0.04s;
+    }
+
+    .task-item.is-completed .task-checkbox {
+      background: var(--emerald-accent);
+      border-color: var(--emerald-accent);
+      animation: checkBounce 0.32s var(--ease-spring);
+    }
+
+    .task-item.is-completed .task-checkbox svg path {
+      stroke-dashoffset: 0;
+    }
+
+    @keyframes checkBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.84); }
+      75% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .task-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: opacity 0.2s var(--ease-out);
+    }
+
+    .task-item.is-completed .task-time {
+      opacity: 0.65;
+    }
+
+    /* Task Center: Title */
+    .task-center {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+      line-height: 1.45;
+      position: relative;
+      transition: color 0.25s var(--ease-out);
+    }
+
+    .task-item.is-completed .task-title {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--text-muted);
+      text-decoration-thickness: 1.5px;
+    }
+
+    /* Task Right: Priority Badge + Delete Button */
+    .task-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .priority-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      transition: opacity 0.2s var(--ease-out);
+    }
+
+    .priority-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .priority-high {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+    .priority-high .priority-dot { background: var(--rose-accent); }
+
+    .priority-medium {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .priority-medium .priority-dot { background: var(--amber-accent); }
+
+    .priority-low {
+      background: var(--slate-bg);
+      color: var(--slate-text);
+      border-color: var(--slate-border);
+    }
+    .priority-low .priority-dot { background: var(--slate-accent); }
+
+    .task-item.is-completed .priority-badge {
+      opacity: 0.6;
+    }
+
+    .btn-delete {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.18s var(--ease-out);
+    }
+
+    .task-item:hover .btn-delete,
+    .task-item:focus-within .btn-delete,
+    .btn-delete:focus-visible {
+      opacity: 1;
+    }
+
+    .btn-delete:hover {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+    }
+
+    /* ==========================================================================
+       8B. CHALLENGES SECTION STYLES
+       ========================================================================== */
+    .section-header-card {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .preset-chip {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--brand-primary);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preset-chip-title {
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .preset-chip-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .challenge-form {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 120px auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .challenge-card {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .challenge-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .challenge-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .challenge-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .type-build {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .type-quit {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .challenge-days-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .day-cell {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .day-cell.is-done {
+      background: var(--emerald-accent);
+      border-color: var(--emerald-accent);
+      color: #FFFFFF;
+    }
+
+    .day-cell.is-current {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      box-shadow: 0 0 0 2px var(--brand-ring);
+    }
+
+    .challenge-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-divider);
+    }
+
+    .btn-checkin {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 0.925rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-checkin:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-checkin.is-checked {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .btn-relapse {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-relapse:hover {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+
+    /* ==========================================================================
+       8C. SETTINGS SECTION STYLES
+       ========================================================================== */
+    .settings-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .setting-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .setting-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .setting-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .setting-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .theme-toggle-group {
+      display: inline-flex;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      gap: 4px;
+    }
+
+    .theme-option-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-option-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accent-swatches {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .swatch-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-out);
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch-btn.active {
+      box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--text-primary);
+    }
+
+    .default-task-form {
+      display: grid;
+      grid-template-columns: 1fr 130px 124px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .default-tasks-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .default-task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .default-task-row.is-disabled {
+      opacity: 0.55;
+    }
+
+    /* Switch Toggle */
+    .switch-toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--border-hover);
+      transition: background 0.2s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .switch-toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .switch-toggle.active {
+      background: var(--brand-primary);
+    }
+
+    .switch-toggle.active::after {
+      transform: translateX(18px);
+    }
+
+    /* ==========================================================================
+       9. EMPTY STATE
+       ========================================================================== */
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 48px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .empty-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .empty-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .empty-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 360px;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       9B. CHALLENGES SECTION STYLES
+       ========================================================================== */
+    .section-header-card {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .challenge-creator-form {
+      display: grid;
+      grid-template-columns: 1fr 165px 130px auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .presets-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-divider);
+    }
+
+    .presets-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .preset-chip:hover {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .preset-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .preset-tag.build {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+    }
+
+    .preset-tag.quit {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+    }
+
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    .challenge-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+      animation: taskSlideIn 0.24s var(--ease-out);
+    }
+
+    .challenge-card:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .challenge-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .challenge-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .challenge-type-badge.type-build {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .challenge-type-badge.type-quit {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border: 1px solid var(--rose-border);
+    }
+
+    .challenge-title {
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .challenge-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .challenge-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .btn-checkin {
+      flex: 1;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-checkin:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-checkin.checked-today {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .btn-reset-challenge {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+
+    .btn-reset-challenge:hover {
+      color: var(--rose-text);
+      background: var(--rose-bg);
+    }
+
+    /* ==========================================================================
+       9C. SETTINGS SECTION STYLES
+       ========================================================================== */
+    .settings-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-divider);
+      flex-wrap: wrap;
+    }
+
+    .setting-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .setting-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.25s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.is-on {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .toggle-switch.is-on .toggle-thumb {
+      transform: translateX(22px);
+    }
+
+    /* Color Swatches */
+    .swatch-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-out);
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .color-swatch.active {
+      box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--text-primary);
+    }
+
+    /* Default Routine Tasks List in Settings */
+    .default-task-form {
+      display: grid;
+      grid-template-columns: 1fr 130px 125px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .default-tasks-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .default-task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .default-task-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .default-task-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background: var(--text-primary);
+      color: var(--bg-card);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: modalScaleIn 0.25s var(--ease-spring);
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE ADAPTATIONS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 20px 16px 48px;
+        gap: 20px;
+      }
+
+      .add-task-form,
+      .challenge-creator-form,
+      .default-task-form {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .add-task-form .field-title,
+      .challenge-creator-form .field-title,
+      .default-task-form .field-title {
+        grid-column: 1 / -1;
+      }
+
+      .add-task-form .btn-add,
+      .challenge-creator-form .btn-add,
+      .default-task-form .btn-add {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .challenges-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Always reveal delete affordance on touch viewports */
+      .btn-delete {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .auth-card {
+        padding: 24px 20px;
+      }
+
+      .top-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .header-right {
+        justify-content: space-between;
+      }
+
+      .nav-tab-btn {
+        font-size: 0.85rem;
+        padding: 0 8px;
+        gap: 5px;
+      }
+
+      .task-item {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+
+      .task-center {
+        order: 3;
+        flex-basis: 100%;
+        padding-left: 34px;
+      }
+
+      .task-right {
+        margin-left: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       AUTHENTICATION MODAL OVERLAY (Shown when no active session exists)
+       ======================================================================== -->
+  <div id="authOverlay" class="auth-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div>
+          <div style="font-weight: 700; font-size: 16px; letter-spacing: -0.01em;">Cadence</div>
+          <div style="font-size: 12px; color: var(--text-secondary);">Daily Schedule &amp; Focus</div>
+        </div>
+      </div>
+
+      <!-- Standard Auth View (Google Button + Email/Username Form) -->
+      <div id="standardAuthView">
+        <div class="auth-header">
+          <h1 id="authHeading">Welcome back</h1>
+          <p id="authSubheading">Sign in to access your daily schedule and streak.</p>
+        </div>
+
+        <!-- Continue with Google Button at the Top -->
+        <button type="button" id="googleSignInBtn" class="btn-google">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.69h6.445c-.28 1.49-1.125 2.755-2.395 3.605v2.995h3.875c2.265-2.085 3.565-5.155 3.565-8.815z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-2.995c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.09C3.255 21.31 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.285 14.3c-.24-.72-.38-1.49-.38-2.3s.14-1.58.38-2.3V6.61H1.28C.465 8.235 0 10.065 0 12s.465 3.765 1.28 5.39l4.005-3.09z"/>
+            <path fill="#EA4335" d="M12 4.755c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.09c.945-2.835 3.59-4.945 6.715-4.945z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="auth-divider">or continue with email</div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tabSignIn" class="auth-tab active" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" id="tabSignUp" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <div id="authErrorBox" class="auth-error hidden" role="alert">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+      <!-- Standard Auth View (Google Button + Guest Mode) -->
+      <div id="standardAuthView">
+        <div class="auth-header">
+          <h1 id="authHeading">Welcome to Cadence</h1>
+          <p id="authSubheading">Sign in with Google or jump straight in as a guest.</p>
+        </div>
+
+        <!-- Continue with Google Button at the Top -->
+        <button type="button" id="googleSignInBtn" class="btn-google">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.69h6.445c-.28 1.49-1.125 2.755-2.395 3.605v2.995h3.875c2.265-2.085 3.565-5.155 3.565-8.815z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-2.995c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.09C3.255 21.31 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.285 14.3c-.24-.72-.38-1.49-.38-2.3s.14-1.58.38-2.3V6.61H1.28C.465 8.235 0 10.065 0 12s.465 3.765 1.28 5.39l4.005-3.09z"/>
+            <path fill="#EA4335" d="M12 4.755c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.09c.945-2.835 3.59-4.945 6.715-4.945z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="auth-divider">or</div>
+
+        <button type="button" id="guestModeBtn" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Enter as Guest</span>
+        </button>
+      </div>
+
+      <!-- Google Account Chooser View -->
+      <div id="googleChooserView" class="google-picker-view hidden">
+        <div class="auth-header" style="margin-bottom: 4px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.69h6.445c-.28 1.49-1.125 2.755-2.395 3.605v2.995h3.875c2.265-2.085 3.565-5.155 3.565-8.815z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-2.995c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.09C3.255 21.31 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.285 14.3c-.24-.72-.38-1.49-.38-2.3s.14-1.58.38-2.3V6.61H1.28C.465 8.235 0 10.065 0 12s.465 3.765 1.28 5.39l4.005-3.09z"/>
+              <path fill="#EA4335" d="M12 4.755c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.09c.945-2.835 3.59-4.945 6.715-4.945z"/>
+            </svg>
+            <span style="font-size:13px; font-weight:600; color:var(--text-secondary);">Sign in with Google</span>
+          </div>
+          <h1 style="font-size:20px;">Choose an account</h1>
+          <p>to continue to <strong>Cadence</strong></p>
+        </div>
+
+        <div id="googleAccountList" class="google-account-list"></div>
+
+        <form id="customGoogleForm" style="padding-top: 8px; border-top: 1px solid var(--border-divider);">
+          <label class="form-label" for="customGoogleEmail">Or enter your Gmail address</label>
+          <div style="display:flex; gap:8px;">
+            <input class="form-input" type="email" id="customGoogleEmail" placeholder="you@gmail.com" required />
+            <button type="submit" class="btn-primary" style="width:auto; white-space:nowrap;">Continue</button>
+          </div>
+        </form>
+
+        <button type="button" id="backToStandardAuthBtn" class="btn-secondary" style="width:100%;">
+          ← Back to all sign-in options
+        </button>
+      </div>
+
+      <div class="auth-footer-note">
+        Stored locally in your browser via persistent localStorage profiles.
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE SHELL
+       ======================================================================== -->
+  <main id="appShell" class="app-shell hidden">
+    <!-- Top Header Bar -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="header-brand-row">
+          <div class="brand-mark brand-mark--header" title="Cadence" aria-hidden="true">C</div>
+          <div>
+            <div class="date-eyebrow">
+              <span style="font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em;">Cadence</span>
+              <span class="date-dot" aria-hidden="true"></span>
+              <time id="formattedDate">Tuesday, December 8</time>
+            </div>
+            <h1 id="greetingHeading" class="page-heading">Good morning, User</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="streak-badge" title="Consecutive days logged in">
+          <span class="streak-flame" aria-hidden="true">🔥</span>
+          <span id="streakText">1 Day Streak</span>
+        </div>
+
+        <div class="user-control">
+          <div id="userAvatar" class="user-avatar" aria-hidden="true">U</div>
+          <span id="userDisplayName" class="user-name-label">User</span>
+          <button type="button" id="signOutBtn" class="btn-signout" title="Sign out of current account">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Workspace Navigation -->
+    <nav class="workspace-nav" aria-label="Workspace Sections">
+      <div class="nav-tabs-group" role="tablist">
+        <button type="button" class="workspace-tab active" data-view="schedule" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Schedule</span>
+        </button>
+
+        <button type="button" class="workspace-tab" data-view="challenges" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span>Challenges</span>
+        </button>
+
+        <button type="button" class="workspace-tab" data-view="settings" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         VIEW 1: DAILY SCHEDULE
+         ====================================================================== -->
+    <div id="scheduleView" class="view-panel">
+      <!-- Daily Progress Section -->
+      <section class="card progress-card" aria-label="Daily completion progress">
+        <div class="progress-header">
+          <div class="progress-title-group">
+            <h2 class="card-title">Daily Progress</h2>
+          </div>
+          <div id="progressStats" class="progress-stats">
+            <strong>0 of 0</strong> completed — <strong>0%</strong>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- Add Task Panel -->
+      <section class="card add-task-card" aria-label="Add new scheduled task">
+        <form id="addTaskForm" class="add-task-form" novalidate>
+          <div class="field-col field-title">
+            <label for="taskTitleInput">Task Description</label>
+            <input
+              type="text"
+              id="taskTitleInput"
+              class="task-input"
+              placeholder="What needs your focus today?"
+              maxlength="140"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-col">
+            <label for="taskTimeInput">Time</label>
+            <input
+              type="time"
+              id="taskTimeInput"
+              class="task-input"
+            />
+          </div>
+
+          <div class="field-col">
+            <label for="taskPriorityInput">Priority</label>
+            <div class="select-wrapper">
+              <select id="taskPriorityInput" class="task-input">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Task</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Schedule List & Segmented Filters -->
+      <section class="schedule-section" aria-label="Daily schedule list">
+        <div class="schedule-toolbar">
+          <div class="segmented-control" role="tablist" aria-label="Filter schedule tasks">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+              <span>All</span>
+              <span id="countAll" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="active" role="tab" aria-selected="false">
+              <span>Active</span>
+              <span id="countActive" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="completed" role="tab" aria-selected="false">
+              <span>Completed</span>
+              <span id="countCompleted" class="filter-count">0</span>
+            </button>
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" id="loadDefaultsBtn" class="btn-secondary-sm" title="Add your configured default routine tasks to today's schedule">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Load Default Routine</span>
+            </button>
+
+            <button type="button" id="clearCompletedBtn" class="btn-clear-completed hidden">
+              Clear completed
+            </button>
+          </div>
+        </div>
+
+        <ul id="taskList" class="task-list"></ul>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon-wrap" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M8 14h.01"></path>
+              <path d="M12 14h.01"></path>
+              <path d="M16 14h.01"></path>
+              <path d="M8 18h.01"></path>
+              <path d="M12 18h.01"></path>
+            </svg>
+          </div>
+          <h3 id="emptyStateTitle" class="empty-title">Your schedule is clear</h3>
+          <p id="emptyStateDesc" class="empty-desc">Add your first task above or load your default daily routine to structure your day.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 2: CHALLENGES (BUILD HABITS & QUIT BAD HABITS)
+         ====================================================================== -->
+    <div id="challengesView" class="view-panel hidden">
+      <section class="card section-header-card">
+        <div>
+          <h2 class="card-title">Personal Consistency Challenges</h2>
+          <p class="section-subtitle">Commit to multi-day goals—build positive daily habits or break unwanted distractions.</p>
+        </div>
+      </section>
+
+      <!-- Create Custom or Preset Challenge Card -->
+      <section class="card add-task-card">
+        <form id="addChallengeForm" class="challenge-creator-form" novalidate>
+          <div class="field-col field-title">
+            <label for="challengeTitleInput">Challenge Goal</label>
+            <input
+              type="text"
+              id="challengeTitleInput"
+              class="task-input"
+              placeholder="e.g., 30 Days No Social Media or Read 10 Pages Daily"
+              maxlength="120"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-col">
+            <label for="challengeTypeInput">Goal Type</label>
+            <div class="select-wrapper">
+              <select id="challengeTypeInput" class="task-input">
+                <option value="build">Build a Habit</option>
+                <option value="quit">Quit a Habit</option>
+              </select>
+              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="field-col">
+            <label for="challengeDaysInput">Target Days</label>
+            <div class="select-wrapper">
+              <select id="challengeDaysInput" class="task-input">
+                <option value="7">7 Days</option>
+                <option value="14">14 Days</option>
+                <option value="21">21 Days</option>
+                <option value="30" selected>30 Days</option>
+                <option value="60">60 Days</option>
+                <option value="90">90 Days</option>
+              </select>
+              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Start Challenge</span>
+          </button>
+        </form>
+
+        <!-- Quick-Start Universal Presets -->
+        <div class="presets-strip">
+          <span class="micro-label" style="color: var(--text-secondary);">Quick-Start Templates</span>
+          <div id="challengePresetsGrid" class="presets-grid"></div>
+        </div>
+      </section>
+
+      <!-- Active Challenges Grid -->
+      <div id="challengesGrid" class="challenges-grid"></div>
+
+      <div id="challengesEmptyState" class="empty-state hidden">
+        <div class="empty-icon-wrap" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            <path d="M4 22h16"></path>
+          </svg>
+        </div>
+        <h3 class="empty-title">No active challenges yet</h3>
+        <p class="empty-desc">Pick a quick-start template above or create your own 30-day consistency challenge.</p>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 3: SETTINGS (APPEARANCE & DEFAULT DAILY TASKS)
+         ====================================================================== -->
+    <div id="settingsView" class="view-panel hidden">
+      <!-- Appearance & Theme Card -->
+      <section class="card settings-card">
+        <div>
+          <h2 class="card-title">Appearance &amp; Display</h2>
+          <p class="section-subtitle">Customize dark mode, accent colors, and interface typography scaling.</p>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Dark Mode</span>
+            <span class="setting-desc">Switch between crisp light surfaces and low-glare dark mode.</span>
+          </div>
+          <button type="button" id="darkModeToggle" class="toggle-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+            <span class="toggle-thumb"></span>
+          </button>
+        </div>
+
+        <!-- Accent Color Theme -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Accent Color Theme</span>
+            <span class="setting-desc">Personalize buttons, active tabs, and progress bars.</span>
+          </div>
+          <div id="accentSwatches" class="swatch-group" role="radiogroup" aria-label="Accent color theme">
+            <button type="button" class="color-swatch active" data-accent="monochrome" style="background:#0F172A; border-color:#CBD5E1;" title="Black &amp; White (Default)" aria-label="Black and White"></button>
+            <button type="button" class="color-swatch" data-accent="indigo" style="background:#4F46E5;" title="Deep Indigo" aria-label="Deep Indigo"></button>
+            <button type="button" class="color-swatch" data-accent="blue" style="background:#2563EB;" title="Electric Blue" aria-label="Electric Blue"></button>
+            <button type="button" class="color-swatch" data-accent="emerald" style="background:#059669;" title="Emerald" aria-label="Emerald"></button>
+            <button type="button" class="color-swatch" data-accent="violet" style="background:#7C3AED;" title="Royal Violet" aria-label="Royal Violet"></button>
+            <button type="button" class="color-swatch" data-accent="rose" style="background:#E11D48;" title="Crimson Rose" aria-label="Crimson Rose"></button>
+            <button type="button" class="color-swatch" data-accent="amber" style="background:#D97706;" title="Warm Amber" aria-label="Warm Amber"></button>
+          </div>
+        </div>
+
+        <!-- Font Size Scale -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Font Size</span>
+            <span class="setting-desc">Adjust text size across schedules, challenges, and controls.</span>
+          </div>
+          <div class="segmented-control" role="radiogroup" aria-label="Font size">
+            <button type="button" class="filter-tab font-size-btn" data-size="small">Small</button>
+            <button type="button" class="filter-tab font-size-btn active" data-size="default">Default</button>
+            <button type="button" class="filter-tab font-size-btn" data-size="large">Large</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Default Daily Tasks Manager -->
+      <section class="card settings-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h2 class="card-title">Default Daily Routine Tasks</h2>
+            <p class="section-subtitle">Configure recurring foundational tasks that can be loaded into your daily schedule anytime.</p>
+          </div>
+          <button type="button" id="applyDefaultsNowBtn" class="btn-secondary-sm">
+            <span>Add All to Today's Schedule</span>
+          </button>
+        </div>
+
+        <form id="addDefaultTaskForm" class="default-task-form" novalidate>
+          <div class="field-col field-title">
+            <label for="defaultTaskTitleInput">Default Task Title</label>
+            <input
+              type="text"
+              id="defaultTaskTitleInput"
+              class="task-input"
+              placeholder="e.g., Read Books (20 mins), Focused Study, Exercise"
+              maxlength="120"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-col">
+            <label for="defaultTaskTimeInput">Time</label>
+            <input type="time" id="defaultTaskTimeInput" class="task-input" value="08:00" />
+          </div>
+
+          <div class="field-col">
+            <label for="defaultTaskPriorityInput">Priority</label>
+            <div class="select-wrapper">
+              <select id="defaultTaskPriorityInput" class="task-input">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add">
+            <span>Save Default</span>
+          </button>
+        </form>
+
+        <ul id="defaultTasksList" class="default-tasks-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Subtle Notification Toast -->
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * Cadence — Daily Schedule, Challenges & Focus Workspace
+     * Pure Vanilla JavaScript Architecture with Multi-User localStorage Persistence
+     */
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. STORAGE KEYS, PRESETS & APPLICATION STATE
+         ====================================================================== */
+      const STORAGE_KEYS = {
+        USERS: 'app_users',
+        CURRENT_USER: 'app_current_user'
+      };
+
+      const DEFAULT_PREFERENCES = {
+        darkMode: false,
+        accent: 'monochrome',
+        fontSize: 'default'
+      };
+
+      // Universal, inclusive default daily tasks for all users
+      const INITIAL_DEFAULT_ROUTINE = [
+        { id: 'def_1', title: 'Morning Mindfulness & Stretching (10 mins)', time: '07:00', priority: 'medium' },
+        { id: 'def_2', title: 'Focused Study / Deep Work Session', time: '09:30', priority: 'high' },
+        { id: 'def_3', title: 'Read Books (At least 10–15 pages)', time: '13:00', priority: 'medium' },
+        { id: 'def_4', title: 'Physical Exercise / Outdoor Walk', time: '17:30', priority: 'medium' },
+        { id: 'def_5', title: 'Evening Reflection & Tomorrow Planning', time: '21:00', priority: 'low' }
+      ];
+
+      // Universal personal consistency & habit-breaking challenge templates
+      const CHALLENGE_PRESETS = [
+        { title: '30 Days No Social Media', type: 'quit', targetDays: 30 },
+        { title: '30 Days Read at Least 1 Page of a Book', type: 'build', targetDays: 30 },
+        { title: '21 Days Daily Study & Skill Practice', type: 'build', targetDays: 21 },
+        { title: '30 Days Zero Junk Food & Added Sugar', type: 'quit', targetDays: 30 },
+        { title: '14 Days No Screens 1 Hour Before Sleep', type: 'quit', targetDays: 14 },
+        { title: '30 Days Morning Hydration & Workout', type: 'build', targetDays: 30 }
+      ];
+
+      const state = {
+        currentUserKey: null,
+        currentView: 'schedule', // 'schedule' | 'challenges' | 'settings'
+        currentFilter: 'all', // 'all' | 'active' | 'completed'
+        toastTimer: null
+      };
+
+      /* ======================================================================
+         2. DOM ELEMENT REFERENCES
+         ====================================================================== */
+      const els = {
+        // Auth
+        authOverlay: document.getElementById('authOverlay'),
+        standardAuthView: document.getElementById('standardAuthView'),
+        googleChooserView: document.getElementById('googleChooserView'),
+        googleSignInBtn: document.getElementById('googleSignInBtn'),
+        guestModeBtn: document.getElementById('guestModeBtn'),
+        googleAccountList: document.getElementById('googleAccountList'),
+        customGoogleForm: document.getElementById('customGoogleForm'),
+        customGoogleEmail: document.getElementById('customGoogleEmail'),
+        backToStandardAuthBtn: document.getElementById('backToStandardAuthBtn'),
+
+        // Main App Shell & Navigation
+        appShell: document.getElementById('appShell'),
+        formattedDate: document.getElementById('formattedDate'),
+        greetingHeading: document.getElementById('greetingHeading'),
+        streakText: document.getElementById('streakText'),
+        userAvatar: document.getElementById('userAvatar'),
+        userDisplayName: document.getElementById('userDisplayName'),
+        signOutBtn: document.getElementById('signOutBtn'),
+        workspaceTabs: document.querySelectorAll('.workspace-tab'),
+        scheduleView: document.getElementById('scheduleView'),
+        challengesView: document.getElementById('challengesView'),
+        settingsView: document.getElementById('settingsView'),
+
+        // Progress
+        progressStats: document.getElementById('progressStats'),
+        progressBarTrack: document.getElementById('progressBarTrack'),
+        progressFill: document.getElementById('progressFill'),
+
+        // Add Task
+        addTaskForm: document.getElementById('addTaskForm'),
+        taskTitleInput: document.getElementById('taskTitleInput'),
+        taskTimeInput: document.getElementById('taskTimeInput'),
+        taskPriorityInput: document.getElementById('taskPriorityInput'),
+
+        // Schedule & Filters
+        filterTabs: document.querySelectorAll('.filter-tab[data-filter]'),
+        countAll: document.getElementById('countAll'),
+        countActive: document.getElementById('countActive'),
+        countCompleted: document.getElementById('countCompleted'),
+        loadDefaultsBtn: document.getElementById('loadDefaultsBtn'),
+        clearCompletedBtn: document.getElementById('clearCompletedBtn'),
+        taskList: document.getElementById('taskList'),
+        emptyState: document.getElementById('emptyState'),
+        emptyStateTitle: document.getElementById('emptyStateTitle'),
+        emptyStateDesc: document.getElementById('emptyStateDesc'),
+
+        // Challenges
+        addChallengeForm: document.getElementById('addChallengeForm'),
+        challengeTitleInput: document.getElementById('challengeTitleInput'),
+        challengeTypeInput: document.getElementById('challengeTypeInput'),
+        challengeDaysInput: document.getElementById('challengeDaysInput'),
+        challengePresetsGrid: document.getElementById('challengePresetsGrid'),
+        challengesGrid: document.getElementById('challengesGrid'),
+        challengesEmptyState: document.getElementById('challengesEmptyState'),
+
+        // Settings
+        darkModeToggle: document.getElementById('darkModeToggle'),
+        accentSwatches: document.querySelectorAll('.color-swatch'),
+        fontSizeBtns: document.querySelectorAll('.font-size-btn'),
+        applyDefaultsNowBtn: document.getElementById('applyDefaultsNowBtn'),
+        addDefaultTaskForm: document.getElementById('addDefaultTaskForm'),
+        defaultTaskTitleInput: document.getElementById('defaultTaskTitleInput'),
+        defaultTaskTimeInput: document.getElementById('defaultTaskTimeInput'),
+        defaultTaskPriorityInput: document.getElementById('defaultTaskPriorityInput'),
+        defaultTasksList: document.getElementById('defaultTasksList'),
+
+        // Toast
+        toastBanner: document.getElementById('toastBanner')
+      };
+
+      /* ======================================================================
+         3. LOCALSTORAGE DATA LAYER & PREFERENCES
+         ====================================================================== */
+      function getUsersMap() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.USERS);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          console.error('Failed to read users from localStorage:', err);
+          return {};
+        }
+      }
+
+      function saveUsersMap(usersMap) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(usersMap));
+        } catch (err) {
+          console.error('Failed to save users to localStorage:', err);
+        }
+      }
+
+      function ensureUserSchema(user) {
+        if (!Array.isArray(user.tasks)) user.tasks = [];
+        if (!Array.isArray(user.challenges)) user.challenges = [];
+        if (!Array.isArray(user.defaultTasks)) {
+          user.defaultTasks = INITIAL_DEFAULT_ROUTINE.map(item => ({ ...item }));
+        }
+        if (!user.preferences || typeof user.preferences !== 'object') {
+          user.preferences = { ...DEFAULT_PREFERENCES };
+        }
+        return user;
+      }
+
+      function getCurrentUser() {
+        if (!state.currentUserKey) return null;
+        const users = getUsersMap();
+        const user = users[state.currentUserKey];
+        return user ? ensureUserSchema(user) : null;
+      }
+
+      function updateCurrentUser(updaterFn) {
+        if (!state.currentUserKey) return null;
+        const users = getUsersMap();
+        const user = users[state.currentUserKey];
+        if (!user) return null;
+
+        ensureUserSchema(user);
+        updaterFn(user);
+        users[state.currentUserKey] = user;
+        saveUsersMap(users);
+        return user;
+      }
+
+      function applyPreferencesToDocument(prefs = DEFAULT_PREFERENCES) {
+        const root = document.documentElement;
+        root.setAttribute('data-theme', prefs.darkMode ? 'dark' : 'light');
+        root.setAttribute('data-accent', prefs.accent || 'monochrome');
+        root.setAttribute('data-font-size', prefs.fontSize || 'default');
+      }
+
+      function showToast(message) {
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        els.toastBanner.textContent = message;
+        els.toastBanner.classList.remove('hidden');
+        state.toastTimer = setTimeout(() => {
+          els.toastBanner.classList.add('hidden');
+        }, 2800);
+      }
+
+      /* ======================================================================
+         4. DATE, GREETING & MIDNIGHT-NORMALIZED STREAK LOGIC
+         ====================================================================== */
+      function getLocalMidnightDateString(dateObj = new Date()) {
+        const year = dateObj.getFullYear();
+        const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const day = String(dateObj.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      function getDaysDifference(fromDateStr, toDateStr) {
+        const [y1, m1, d1] = fromDateStr.split('-').map(Number);
+        const [y2, m2, d2] = toDateStr.split('-').map(Number);
+        const utc1 = Date.UTC(y1, m1 - 1, d1);
+        const utc2 = Date.UTC(y2, m2 - 1, d2);
+        const MS_PER_DAY = 1000 * 60 * 60 * 24;
+        return Math.round((utc2 - utc1) / MS_PER_DAY);
+      }
+
+      function evaluateAndSyncStreak(user) {
+        const todayStr = getLocalMidnightDateString();
+
+        if (!user.lastLoginDate) {
+          user.streakCount = 1;
+          user.lastLoginDate = todayStr;
+          return;
+        }
+
+        const diffDays = getDaysDifference(user.lastLoginDate, todayStr);
+
+        if (diffDays === 0) {
+          user.streakCount = Math.max(1, user.streakCount || 1);
+        } else if (diffDays === 1) {
+          user.streakCount = (user.streakCount || 0) + 1;
+          user.lastLoginDate = todayStr;
+        } else {
+          user.streakCount = 1;
+          user.lastLoginDate = todayStr;
+        }
+      }
+
+      function getFormattedHeaderDate() {
+        const now = new Date();
+        return now.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric'
+        });
+      }
+
+      function getTimeOfDayGreeting() {
+        const hour = new Date().getHours();
+        if (hour < 12) return 'Good morning';
+        if (hour < 18) return 'Good afternoon';
+        return 'Good evening';
+      }
+
+      function formatTime12Hour(time24) {
+        if (!time24) return 'Anytime';
+        const [hourStr, minuteStr] = time24.split(':');
+        let hours = parseInt(hourStr, 10);
+        if (Number.isNaN(hours)) return 'Anytime';
+        const period = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12;
+        return `${String(hours).padStart(2, '0')}:${minuteStr} ${period}`;
+      }
+
+      function getDefaultNextHourTime() {
+        const now = new Date();
+        const nextHour = (now.getHours() + 1) % 24;
+        return `${String(nextHour).padStart(2, '0')}:00`;
+      }
+
+      /* ======================================================================
+         5. AUTHENTICATION FLOW (GOOGLE & GUEST MODE)
+         ====================================================================== */
+      function openGoogleAccountChooser() {
+        els.standardAuthView.classList.add('hidden');
+        els.googleChooserView.classList.remove('hidden');
+
+        const users = getUsersMap();
+        const savedGoogleAccounts = Object.values(users).filter(u => u.authProvider === 'google');
+        const defaultAccounts = [
+          { name: 'Alex Morgan', email: 'alex.morgan@gmail.com' },
+          { name: 'Jordan Lee', email: 'jordan.lee@gmail.com' }
+        ];
+
+        const accountsToRender = savedGoogleAccounts.length > 0
+          ? savedGoogleAccounts.map(u => ({ name: u.name, email: u.identifier }))
+          : defaultAccounts;
+
+        els.googleAccountList.innerHTML = '';
+        accountsToRender.forEach(acc => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'google-account-btn';
+          btn.innerHTML = `
+            <div class="google-avatar">${acc.name.charAt(0).toUpperCase()}</div>
+            <div class="google-account-info">
+              <span class="google-account-name">${acc.name}</span>
+              <span class="google-account-email">${acc.email}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => completeGoogleLogin(acc.email, acc.name));
+          els.googleAccountList.appendChild(btn);
+        });
+      }
+
+      function closeGoogleAccountChooser() {
+        els.googleChooserView.classList.add('hidden');
+        els.standardAuthView.classList.remove('hidden');
+      }
+
+      function completeGoogleLogin(email, displayName = '') {
+        const cleanEmail = email.trim().toLowerCase();
+        if (!cleanEmail || !cleanEmail.includes('@')) return;
+
+        const users = getUsersMap();
+        const inferredName = displayName.trim() || cleanEmail
+          .split('@')[0]
+          .replace(/[._-]+/g, ' ')
+          .replace(/\b\w/g, c => c.toUpperCase());
+
+        if (!users[cleanEmail]) {
+          const todayStr = getLocalMidnightDateString();
+          users[cleanEmail] = {
+            id: cleanEmail,
+            name: inferredName,
+            identifier: cleanEmail,
+            authProvider: 'google',
+            streakCount: 1,
+            lastLoginDate: todayStr,
+            tasks: createStarterTasks(),
+            defaultTasks: INITIAL_DEFAULT_ROUTINE.map(item => ({ ...item })),
+            challenges: [
+              {
+                id: `chal_${Date.now()}`,
+                title: '30 Days Read at Least 1 Page of a Book',
+                type: 'build',
+                targetDays: 30,
+                completedDays: 1,
+                lastCheckInDate: todayStr,
+                createdAt: Date.now()
+              }
+            ],
+            preferences: { ...DEFAULT_PREFERENCES }
+          };
+          saveUsersMap(users);
+        }
+
+        closeGoogleAccountChooser();
+        startUserSession(cleanEmail);
+        showToast(`Signed in with Google as ${users[cleanEmail].name}`);
+      }
+
+      function enterAsGuest() {
+        const guestKey = 'guest_workspace';
+        const users = getUsersMap();
+
+        if (!users[guestKey]) {
+          const todayStr = getLocalMidnightDateString();
+          users[guestKey] = {
+            id: guestKey,
+            name: 'Guest',
+            identifier: 'guest',
+            authProvider: 'guest',
+            streakCount: 1,
+            lastLoginDate: todayStr,
+            tasks: createStarterTasks(),
+            defaultTasks: INITIAL_DEFAULT_ROUTINE.map(item => ({ ...item })),
+            challenges: [
+              {
+                id: `chal_${Date.now()}`,
+                title: '30 Days Read at Least 1 Page of a Book',
+                type: 'build',
+                targetDays: 30,
+                completedDays: 1,
+                lastCheckInDate: todayStr,
+                createdAt: Date.now()
+              }
+            ],
+            preferences: { ...DEFAULT_PREFERENCES }
+          };
+          saveUsersMap(users);
+        }
+
+        closeGoogleAccountChooser();
+        startUserSession(guestKey);
+        showToast('Entered Cadence in Guest Mode');
+      }
+
+      function createStarterTasks() {
+        const generateId = () => `task_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        return INITIAL_DEFAULT_ROUTINE.map((item, idx) => ({
+          id: generateId(),
+          title: item.title,
+          time: item.time,
+          priority: item.priority,
+          completed: false,
+          createdAt: Date.now() + idx
+        }));
+      }
+
+      function startUserSession(userKey) {
+        state.currentUserKey = userKey;
+        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, userKey);
+
+        // Sync login streak & apply user preferences on session start
+        const updatedUser = updateCurrentUser((user) => {
+          evaluateAndSyncStreak(user);
+        });
+
+        if (updatedUser) {
+          applyPreferencesToDocument(updatedUser.preferences);
+        }
+
+        els.authOverlay.classList.add('hidden');
+        els.appShell.classList.remove('hidden');
+
+        els.taskTimeInput.value = getDefaultNextHourTime();
+        switchWorkspaceView('schedule');
+      }
+
+      function signOut() {
+        state.currentUserKey = null;
+        localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+        applyPreferencesToDocument(DEFAULT_PREFERENCES);
+        els.appShell.classList.add('hidden');
+        closeGoogleAccountChooser();
+        els.authOverlay.classList.remove('hidden');
+      }
+
+      function switchWorkspaceView(viewName) {
+        state.currentView = viewName;
+        els.workspaceTabs.forEach(tab => {
+          const active = tab.dataset.view === viewName;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+
+        els.scheduleView.classList.toggle('hidden', viewName !== 'schedule');
+        els.challengesView.classList.toggle('hidden', viewName !== 'challenges');
+        els.settingsView.classList.toggle('hidden', viewName !== 'settings');
+
+        renderWorkspace();
+      }
+
+      /* ======================================================================
+         6. SCHEDULE & TASK MANAGEMENT OPERATIONS
+         ====================================================================== */
+      function handleAddTask(e) {
+        e.preventDefault();
+        const title = els.taskTitleInput.value.trim();
+        const time = els.taskTimeInput.value;
+        const priority = els.taskPriorityInput.value;
+
+        if (!title) {
+          els.taskTitleInput.classList.add('input-shake');
+          els.taskTitleInput.focus();
+          setTimeout(() => els.taskTitleInput.classList.remove('input-shake'), 320);
+          return;
+        }
+
+        const newTask = {
+          id: `task_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          title,
+          time: time || '',
+          priority: ['low', 'medium', 'high'].includes(priority) ? priority : 'medium',
+          completed: false,
+          createdAt: Date.now()
+        };
+
+        updateCurrentUser((user) => {
+          user.tasks.push(newTask);
+        });
+
+        els.taskTitleInput.value = '';
+        els.taskTitleInput.focus();
+
+        if (state.currentFilter === 'completed') {
+          setActiveFilter('all');
+        } else {
+          renderWorkspace();
+        }
+      }
+
+      function toggleTaskCompletion(taskId) {
+        updateCurrentUser((user) => {
+          const task = user.tasks.find(t => t.id === taskId);
+          if (task) {
+            task.completed = !task.completed;
+          }
+        });
+        renderWorkspace();
+      }
+
+      function deleteTask(taskId, listItemEl) {
+        if (listItemEl) {
+          listItemEl.classList.add('is-removing');
+        }
+        setTimeout(() => {
+          updateCurrentUser((user) => {
+            user.tasks = user.tasks.filter(t => t.id !== taskId);
+          });
+          renderWorkspace();
+        }, 200);
+      }
+
+      function clearCompletedTasks() {
+        updateCurrentUser((user) => {
+          user.tasks = user.tasks.filter(t => !t.completed);
+        });
+        renderWorkspace();
+      }
+
+      function loadDefaultRoutineIntoSchedule() {
+        let addedCount = 0;
+        updateCurrentUser((user) => {
+          if (!user.defaultTasks || user.defaultTasks.length === 0) return;
+          const existingTitles = new Set(user.tasks.map(t => t.title.trim().toLowerCase()));
+
+          user.defaultTasks.forEach((def, idx) => {
+            if (!existingTitles.has(def.title.trim().toLowerCase())) {
+              user.tasks.push({
+                id: `task_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+                title: def.title,
+                time: def.time || '',
+                priority: def.priority || 'medium',
+                completed: false,
+                createdAt: Date.now() + idx
+              });
+              addedCount++;
+            }
+          });
+        });
+
+        renderWorkspace();
+        if (addedCount > 0) {
+          showToast(`Added ${addedCount} default routine task${addedCount > 1 ? 's' : ''} to your schedule.`);
+        } else {
+          showToast('All default routine tasks are already in your schedule.');
+        }
+      }
+
+      function setActiveFilter(filterName) {
+        state.currentFilter = filterName;
+        els.filterTabs.forEach(tab => {
+          const isMatch = tab.dataset.filter === filterName;
+          tab.classList.toggle('active', isMatch);
+          tab.setAttribute('aria-selected', String(isMatch));
+        });
+        renderWorkspace();
+      }
+
+      /* ======================================================================
+         6B. CHALLENGES MANAGEMENT OPERATIONS
+         ====================================================================== */
+      function createChallenge(title, type, targetDays) {
+        const cleanTitle = title.trim();
+        if (!cleanTitle) return;
+
+        updateCurrentUser((user) => {
+          user.challenges.unshift({
+            id: `chal_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            title: cleanTitle,
+            type: type === 'quit' ? 'quit' : 'build',
+            targetDays: Math.max(1, parseInt(targetDays, 10) || 30),
+            completedDays: 0,
+            lastCheckInDate: null,
+            createdAt: Date.now()
+          });
+        });
+
+        renderChallenges();
+        showToast(`Challenge started: "${cleanTitle}"`);
+      }
+
+      function handleAddChallenge(e) {
+        e.preventDefault();
+        const title = els.challengeTitleInput.value.trim();
+        if (!title) {
+          els.challengeTitleInput.classList.add('input-shake');
+          els.challengeTitleInput.focus();
+          setTimeout(() => els.challengeTitleInput.classList.remove('input-shake'), 320);
+          return;
+        }
+        createChallenge(title, els.challengeTypeInput.value, els.challengeDaysInput.value);
+        els.challengeTitleInput.value = '';
+      }
+
+      function checkInChallenge(challengeId) {
+        const todayStr = getLocalMidnightDateString();
+        let statusMsg = '';
+
+        updateCurrentUser((user) => {
+          const chal = user.challenges.find(c => c.id === challengeId);
+          if (!chal) return;
+
+          if (chal.lastCheckInDate === todayStr) {
+            // Undo today's check-in
+            chal.completedDays = Math.max(0, (chal.completedDays || 1) - 1);
+            chal.lastCheckInDate = null;
+            statusMsg = 'Today’s check-in undone.';
+          } else if (chal.completedDays < chal.targetDays) {
+            chal.completedDays = (chal.completedDays || 0) + 1;
+            chal.lastCheckInDate = todayStr;
+            statusMsg = chal.completedDays >= chal.targetDays
+              ? `🎉 Challenge completed! (${chal.targetDays}/${chal.targetDays} days)`
+              : `Day ${chal.completedDays} of ${chal.targetDays} logged!`;
+          }
+        });
+
+        renderChallenges();
+        if (statusMsg) showToast(statusMsg);
+      }
+
+      function resetChallengeProgress(challengeId) {
+        updateCurrentUser((user) => {
+          const chal = user.challenges.find(c => c.id === challengeId);
+          if (chal) {
+            chal.completedDays = 0;
+            chal.lastCheckInDate = null;
+          }
+        });
+        renderChallenges();
+        showToast('Challenge progress reset to Day 0.');
+      }
+
+      function deleteChallenge(challengeId) {
+        updateCurrentUser((user) => {
+          user.challenges = user.challenges.filter(c => c.id !== challengeId);
+        });
+        renderChallenges();
+      }
+
+      /* ======================================================================
+         6C. SETTINGS & DEFAULT ROUTINE OPERATIONS
+         ====================================================================== */
+      function toggleDarkMode() {
+        const updated = updateCurrentUser((user) => {
+          user.preferences.darkMode = !user.preferences.darkMode;
+        });
+        if (updated) {
+          applyPreferencesToDocument(updated.preferences);
+          renderSettings();
+        }
+      }
+
+      function setAccentTheme(accentName) {
+        const updated = updateCurrentUser((user) => {
+          user.preferences.accent = accentName;
+        });
+        if (updated) {
+          applyPreferencesToDocument(updated.preferences);
+          renderSettings();
+        }
+      }
+
+      function setFontSizeScale(sizeName) {
+        const updated = updateCurrentUser((user) => {
+          user.preferences.fontSize = sizeName;
+        });
+        if (updated) {
+          applyPreferencesToDocument(updated.preferences);
+          renderSettings();
+        }
+      }
+
+      function handleAddDefaultTask(e) {
+        e.preventDefault();
+        const title = els.defaultTaskTitleInput.value.trim();
+        if (!title) {
+          els.defaultTaskTitleInput.classList.add('input-shake');
+          els.defaultTaskTitleInput.focus();
+          setTimeout(() => els.defaultTaskTitleInput.classList.remove('input-shake'), 320);
+          return;
+        }
+
+        updateCurrentUser((user) => {
+          user.defaultTasks.push({
+            id: `def_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            title,
+            time: els.defaultTaskTimeInput.value || '',
+            priority: els.defaultTaskPriorityInput.value || 'medium'
+          });
+        });
+
+        els.defaultTaskTitleInput.value = '';
+        renderSettings();
+        showToast('Added to default daily routine.');
+      }
+
+      function deleteDefaultTask(defId) {
+        updateCurrentUser((user) => {
+          user.defaultTasks = user.defaultTasks.filter(d => d.id !== defId);
+        });
+        renderSettings();
+      }
+
+      /* ======================================================================
+         7. UI RENDERING ENGINE
+         ====================================================================== */
+      function renderWorkspace() {
+        const user = getCurrentUser();
+        if (!user) return;
+
+        // 1. Header & Greeting
+        const firstName = user.name.split(' ')[0] || user.name;
+        els.formattedDate.textContent = getFormattedHeaderDate();
+        els.greetingHeading.textContent = `${getTimeOfDayGreeting()}, ${firstName}`;
+        els.userDisplayName.textContent = user.name;
+        els.userAvatar.textContent = firstName.charAt(0).toUpperCase();
+
+        // 2. Streak Badge
+        const streak = user.streakCount || 1;
+        els.streakText.textContent = `${streak} Day Streak`;
+
+        if (state.currentView === 'schedule') {
+          renderScheduleSection(user);
+        } else if (state.currentView === 'challenges') {
+          renderChallenges();
+        } else if (state.currentView === 'settings') {
+          renderSettings();
+        }
+      }
+
+      function renderScheduleSection(user) {
+        // Tasks & Progress Metrics
+        const tasks = Array.isArray(user.tasks) ? user.tasks : [];
+        const totalCount = tasks.length;
+        const completedCount = tasks.filter(t => t.completed).length;
+        const activeCount = totalCount - completedCount;
+        const percentage = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
+
+        els.progressStats.innerHTML = `<strong>${completedCount} of ${totalCount}</strong> completed — <strong>${percentage}%</strong>`;
+        els.progressFill.style.width = `${percentage}%`;
+        els.progressBarTrack.setAttribute('aria-valuenow', String(percentage));
+        els.progressFill.classList.toggle('is-complete', totalCount > 0 && completedCount === totalCount);
+
+        // Filter Counts & Clear Completed Button
+        els.countAll.textContent = String(totalCount);
+        els.countActive.textContent = String(activeCount);
+        els.countCompleted.textContent = String(completedCount);
+        els.clearCompletedBtn.classList.toggle('hidden', completedCount === 0);
+
+        // Sort & Filter Schedule List
+        const sortedTasks = [...tasks].sort((a, b) => {
+          if (a.time && b.time) return a.time.localeCompare(b.time);
+          if (a.time && !b.time) return -1;
+          if (!a.time && b.time) return 1;
+          return (a.createdAt || 0) - (b.createdAt || 0);
+        });
+
+        const filteredTasks = sortedTasks.filter(task => {
+          if (state.currentFilter === 'active') return !task.completed;
+          if (state.currentFilter === 'completed') return task.completed;
+          return true;
+        });
+
+        renderTaskList(filteredTasks, totalCount);
+      }
+
+      function renderTaskList(filteredTasks, totalTasksCount) {
+        els.taskList.innerHTML = '';
+
+        if (filteredTasks.length === 0) {
+          els.taskList.classList.add('hidden');
+          els.emptyState.classList.remove('hidden');
+
+          if (totalTasksCount === 0) {
+            els.emptyStateTitle.textContent = 'Your schedule is clear';
+            els.emptyStateDesc.textContent = 'Add a task above or click "+ Load Default Routine" to populate your daily schedule.';
+          } else if (state.currentFilter === 'active') {
+            els.emptyStateTitle.textContent = 'All caught up!';
+            els.emptyStateDesc.textContent = 'Every scheduled task has been completed. Enjoy your momentum.';
+          } else {
+            els.emptyStateTitle.textContent = 'No completed tasks yet';
+            els.emptyStateDesc.textContent = 'Check off tasks from your schedule as you finish them to track progress.';
+          }
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.taskList.classList.remove('hidden');
+
+        const fragment = document.createDocumentFragment();
+
+        filteredTasks.forEach(task => {
+          const li = document.createElement('li');
+          li.className = `task-item${task.completed ? ' is-completed' : ''}`;
+          li.dataset.id = task.id;
+
+          const leftDiv = document.createElement('div');
+          leftDiv.className = 'task-left';
+
+          const checkboxBtn = document.createElement('button');
+          checkboxBtn.type = 'button';
+          checkboxBtn.className = 'task-checkbox';
+          checkboxBtn.setAttribute('role', 'checkbox');
+          checkboxBtn.setAttribute('aria-checked', String(task.completed));
+          checkboxBtn.setAttribute('aria-label', `Mark "${task.title}" as ${task.completed ? 'incomplete' : 'complete'}`);
+          checkboxBtn.innerHTML = `
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 8.5L6.5 11.5L12.5 4.5"></path>
+            </svg>
+          `;
+          checkboxBtn.addEventListener('click', () => toggleTaskCompletion(task.id));
+
+          const timeSpan = document.createElement('span');
+          timeSpan.className = 'task-time';
+          timeSpan.innerHTML = `
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>${formatTime12Hour(task.time)}</span>
+          `;
+
+          leftDiv.appendChild(checkboxBtn);
+          leftDiv.appendChild(timeSpan);
+
+          const centerDiv = document.createElement('div');
+          centerDiv.className = 'task-center';
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'task-title';
+          titleSpan.textContent = task.title;
+          centerDiv.appendChild(titleSpan);
+
+          const rightDiv = document.createElement('div');
+          rightDiv.className = 'task-right';
+
+          const priorityLevel = ['low', 'medium', 'high'].includes(task.priority) ? task.priority : 'medium';
+          const badgeSpan = document.createElement('span');
+          badgeSpan.className = `priority-badge priority-${priorityLevel}`;
+          badgeSpan.innerHTML = `
+            <span class="priority-dot" aria-hidden="true"></span>
+            <span>${priorityLevel}</span>
+          `;
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'btn-delete';
+          deleteBtn.setAttribute('aria-label', `Delete task "${task.title}"`);
+          deleteBtn.title = 'Delete task';
+          deleteBtn.innerHTML = `
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          `;
+          deleteBtn.addEventListener('click', () => deleteTask(task.id, li));
+
+          rightDiv.appendChild(badgeSpan);
+          rightDiv.appendChild(deleteBtn);
+
+          li.appendChild(leftDiv);
+          li.appendChild(centerDiv);
+          li.appendChild(rightDiv);
+
+          fragment.appendChild(li);
+        });
+
+        els.taskList.appendChild(fragment);
+      }
+
+      function renderChallenges() {
+        const user = getCurrentUser();
+        if (!user) return;
+
+        // Render preset cards once if empty
+        if (els.challengePresetsGrid.children.length === 0) {
+          CHALLENGE_PRESETS.forEach(preset => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'preset-chip';
+            chip.style.borderRadius = 'var(--radius-md)';
+            chip.style.padding = '12px 14px';
+            chip.style.alignItems = 'stretch';
+            chip.style.flexDirection = 'column';
+            chip.style.gap = '6px';
+            chip.style.flex = '1 1 220px';
+            chip.innerHTML = `
+              <div class="preset-chip-top">
+                <span class="preset-tag ${preset.type}">${preset.type === 'quit' ? 'Quit Habit' : 'Build Habit'}</span>
+                <span class="preset-chip-meta">${preset.targetDays} Days</span>
+              </div>
+              <div class="preset-chip-title">${preset.title}</div>
+            `;
+            chip.addEventListener('click', () => {
+              createChallenge(preset.title, preset.type, preset.targetDays);
+            });
+            els.challengePresetsGrid.appendChild(chip);
+          });
+        }
+
+        const challenges = Array.isArray(user.challenges) ? user.challenges : [];
+        els.challengesGrid.innerHTML = '';
+
+        if (challenges.length === 0) {
+          els.challengesGrid.classList.add('hidden');
+          els.challengesEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.challengesEmptyState.classList.add('hidden');
+        els.challengesGrid.classList.remove('hidden');
+
+        const todayStr = getLocalMidnightDateString();
+
+        challenges.forEach(chal => {
+          const completedDays = Math.min(chal.targetDays, chal.completedDays || 0);
+          const pct = Math.round((completedDays / chal.targetDays) * 100);
+          const isFinished = completedDays >= chal.targetDays;
+          const isCheckedToday = chal.lastCheckInDate === todayStr;
+
+          const card = document.createElement('article');
+          card.className = 'card challenge-card';
+
+          card.innerHTML = `
+            <div class="challenge-card-top">
+              <div>
+                <span class="challenge-type-badge ${chal.type === 'quit' ? 'type-quit' : 'type-build'}">
+                  ${chal.type === 'quit' ? 'Quit Habit' : 'Build Habit'} • ${chal.targetDays} Days
+                </span>
+                <h3 class="challenge-title"></h3>
+              </div>
+              <button type="button" class="btn-delete" style="opacity:1;" title="Remove challenge" aria-label="Remove challenge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="challenge-meta-row">
+              <span>Day ${completedDays} of ${chal.targetDays}</span>
+              <span>${pct}% Complete</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill ${isFinished ? 'is-complete' : ''}" style="width: ${pct}%;"></div>
+            </div>
+
+            <div class="challenge-actions">
+              <button type="button" class="btn-checkin ${isCheckedToday || isFinished ? 'checked-today' : ''}">
+                ${isFinished
+                  ? '🏆 Completed!'
+                  : isCheckedToday
+                    ? '✓ Checked In Today'
+                    : 'Check In for Today'}
+              </button>
+              <button type="button" class="btn-reset-challenge" title="Restart from Day 0">Reset</button>
+            </div>
+          `;
+
+          card.querySelector('.challenge-title').textContent = chal.title;
+          card.querySelector('.btn-delete').addEventListener('click', () => deleteChallenge(chal.id));
+          card.querySelector('.btn-checkin').addEventListener('click', () => {
+            if (!isFinished) checkInChallenge(chal.id);
+          });
+          card.querySelector('.btn-reset-challenge').addEventListener('click', () => resetChallengeProgress(chal.id));
+
+          els.challengesGrid.appendChild(card);
+        });
+      }
+
+      function renderSettings() {
+        const user = getCurrentUser();
+        if (!user) return;
+        const prefs = user.preferences || DEFAULT_PREFERENCES;
+
+        // Dark mode switch
+        els.darkModeToggle.classList.toggle('is-on', Boolean(prefs.darkMode));
+        els.darkModeToggle.setAttribute('aria-checked', String(Boolean(prefs.darkMode)));
+
+        // Accent swatches
+        els.accentSwatches.forEach(swatch => {
+          swatch.classList.toggle('active', swatch.dataset.accent === (prefs.accent || 'monochrome'));
+        });
+
+        // Font size buttons
+        els.fontSizeBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.size === (prefs.fontSize || 'default'));
+        });
+
+        // Default daily routine list
+        els.defaultTasksList.innerHTML = '';
+        const defaults = user.defaultTasks || [];
+
+        if (defaults.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'setting-desc';
+          emptyLi.style.padding = '12px 0';
+          emptyLi.textContent = 'No default routine tasks saved yet. Add one above to reuse daily.';
+          els.defaultTasksList.appendChild(emptyLi);
+          return;
+        }
+
+        defaults.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'default-task-row';
+
+          const priorityLevel = ['low', 'medium', 'high'].includes(item.priority) ? item.priority : 'medium';
+
+          li.innerHTML = `
+            <div class="default-task-row-left">
+              <span class="task-time">${formatTime12Hour(item.time)}</span>
+              <span class="task-title"></span>
+            </div>
+            <div class="default-task-row-right">
+              <span class="priority-badge priority-${priorityLevel}">
+                <span class="priority-dot"></span>
+                <span>${priorityLevel}</span>
+              </span>
+              <button type="button" class="btn-delete" style="opacity:1;" title="Remove default task" aria-label="Remove default task">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          `;
+
+          li.querySelector('.task-title').textContent = item.title;
+          li.querySelector('.btn-delete').addEventListener('click', () => deleteDefaultTask(item.id));
+          els.defaultTasksList.appendChild(li);
+        });
+      }
+
+      /* ======================================================================
+         8. EVENT BINDINGS & INITIALIZATION
+         ====================================================================== */
+      function bindEvents() {
+        // Google Sign-In & Guest Mode Flow
+        els.googleSignInBtn.addEventListener('click', openGoogleAccountChooser);
+        els.guestModeBtn.addEventListener('click', enterAsGuest);
+        els.backToStandardAuthBtn.addEventListener('click', closeGoogleAccountChooser);
+        els.customGoogleForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          completeGoogleLogin(els.customGoogleEmail.value);
+          els.customGoogleEmail.value = '';
+        });
+
+        // Sign Out
+        els.signOutBtn.addEventListener('click', signOut);
+
+        // Workspace Navigation Tabs
+        els.workspaceTabs.forEach(tab => {
+          tab.addEventListener('click', () => switchWorkspaceView(tab.dataset.view));
+        });
+
+        // Add Task Form (supports button click & Enter key natively)
+        els.addTaskForm.addEventListener('submit', handleAddTask);
+
+        // Segmented Filter Tabs
+        els.filterTabs.forEach(tab => {
+          tab.addEventListener('click', () => setActiveFilter(tab.dataset.filter));
+        });
+
+        // Load Default Routine & Clear Completed Tasks
+        els.loadDefaultsBtn.addEventListener('click', loadDefaultRoutineIntoSchedule);
+        els.clearCompletedBtn.addEventListener('click', clearCompletedTasks);
+
+        // Challenges Form
+        els.addChallengeForm.addEventListener('submit', handleAddChallenge);
+
+        // Settings Controls
+        els.darkModeToggle.addEventListener('click', toggleDarkMode);
+        els.accentSwatches.forEach(swatch => {
+          swatch.addEventListener('click', () => setAccentTheme(swatch.dataset.accent));
+        });
+        els.fontSizeBtns.forEach(btn => {
+          btn.addEventListener('click', () => setFontSizeScale(btn.dataset.size));
+        });
+        els.addDefaultTaskForm.addEventListener('submit', handleAddDefaultTask);
+        els.applyDefaultsNowBtn.addEventListener('click', () => {
+          loadDefaultRoutineIntoSchedule();
+          switchWorkspaceView('schedule');
+        });
+
+        // Re-sync date & streak if tab becomes visible after midnight
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && state.currentUserKey) {
+            updateCurrentUser((user) => evaluateAndSyncStreak(user));
+            renderWorkspace();
+          }
+        });
+      }
+
+      function init() {
+        applyPreferencesToDocument(DEFAULT_PREFERENCES);
+        bindEvents();
+
+        const savedSessionKey = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+        const users = getUsersMap();
+
+        if (savedSessionKey && users[savedSessionKey]) {
+          startUserSession(savedSessionKey);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+          closeGoogleAccountChooser();
+          els.authOverlay.classList.remove('hidden');
+        }
+      }
+
+      // Bootstrap application
+      init();
+    })();
+  </script>
+</body>
+</html>
