@@ -2917,8 +2917,8 @@
          ====================================================================== */
       function openGoogleAccountChooser() {
         if (!window.google?.accounts?.oauth2) { showToast('Google sign-in is loading. Please retry.'); return; }
-        const client = google.accounts.oauth2.initTokenClient({
-          client_id: "516762713528-rcrqdujo8j5oh0jpp2ieuqqlmut8n7sb.apps.googleusercontent.com", scope: 'openid email profile https://www.googleapis.com/auth/drive.file',
+        google.accounts.oauth2.initTokenClient({
+          client_id: "516762713528-rcrqdujo8j5oh0jpp2ieuqqlmut8n7sb.apps.googleusercontent.com", scope: 'openid email profile',
           callback: async response => {
             if (!response.access_token || response.error) { showToast('Google sign-in failed'); return; }
             try {
@@ -2930,8 +2930,7 @@
             } catch (e) { showToast('Google sign-in failed. Please retry.'); }
           },
           error_callback: () => showToast('Google sign-in cancelled or unavailable')
-        });
-        client.requestAccessToken({prompt:'select_account'});
+        }).requestAccessToken({prompt:'select_account'});
       }
 
       function closeGoogleAccountChooser() {
