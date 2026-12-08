@@ -2194,6 +2194,27 @@
       .task-time { padding:4px; }
     }
 
+  
+    /* Compact, logo-aligned typography across Cadence. */
+    html { font-size:14px; }
+    body { font-size:calc(14px * var(--font-scale)); line-height:1.5; }
+    .header-brand-row { align-items:center; gap:10px; }
+    .header-brand-row > div:last-child { min-width:0; }
+    .page-heading { font-size:calc(19px * var(--font-scale)); line-height:1.25; font-weight:650; margin:0; letter-spacing:-.025em; }
+    .date-eyebrow { font-size:calc(11px * var(--font-scale)); line-height:1.4; flex-wrap:wrap; }
+    .section-title,.progress-title,.auth-header h1 { font-size:calc(17px * var(--font-scale)); line-height:1.3; letter-spacing:-.015em; }
+    .task-title,.challenge-title,.setting-label,.preset-chip-title { font-size:calc(13px * var(--font-scale)); line-height:1.4; }
+    .section-subtitle,.setting-desc,.progress-stats,.auth-header p,.auth-footer-note { font-size:calc(12px * var(--font-scale)); line-height:1.5; }
+    .workspace-tab,.nav-tab-btn,.btn-primary,.btn-secondary,.btn-google,.btn-add,.btn-checkin { font-size:calc(13px * var(--font-scale)); font-weight:600; }
+    .form-label,.task-time,.challenge-meta-row,.preset-chip-meta,.user-name-label,.streak-badge { font-size:calc(11px * var(--font-scale)); }
+    .task-input,.form-input { font-size:calc(14px * var(--font-scale)); }
+    @media (max-width:720px) {
+      .page-heading { font-size:calc(18px * var(--font-scale)); }
+      .workspace-tab,.nav-tab-btn { font-size:calc(12px * var(--font-scale)); }
+      .task-input,.form-input { font-size:max(16px,calc(14px * var(--font-scale))); }
+      .card,.settings-card,.progress-card,.challenge-card { padding:14px; }
+    }
+
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2207,7 +2228,7 @@
       <div class="auth-brand">
         <div class="brand-mark" aria-hidden="true">C</div>
         <div>
-          <div style="font-weight: 700; font-size: 16px; letter-spacing: -0.01em;">Cadence</div>
+          <div style="font-weight: 700; font-size: 14px; letter-spacing: -0.01em;">Cadence</div>
           <div style="font-size: 12px; color: var(--text-secondary);">In way To peak</div>
         </div>
       </div>
@@ -2293,7 +2314,7 @@
               <span class="date-dot" aria-hidden="true"></span>
               <time id="formattedDate">Tuesday, December 8</time>
             </div>
-            <p style="font-size:12px;color:var(--text-secondary);">In way To peak</p>
+            <p style="font-size:11px;color:var(--text-secondary);margin:2px 0;">In way To peak</p>
             <h1 id="greetingHeading" class="page-heading">Good morning, User</h1>
           </div>
         </div>
