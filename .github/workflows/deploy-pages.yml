@@ -1,4 +1,4 @@
-name: Deploy UROOJ to GitHub Pages
+name: Deploy Cadence to GitHub Pages
 
 on:
   push:
@@ -62,24 +62,13 @@ jobs:
               source = Path(html_path).read_text(encoding="utf-8")
               parser = ScriptParser()
               parser.feed(source)
-              # Guard against regressions that caused Tazkiyah cards to leak into Task
-              # and duplicate interactive controls with the same DOM IDs.
-              if html_path == "index.html":
-                  for required_id in (
-                      "view-muhasabah", "murakabaCard", "tasbeehTap",
-                      "tasbeehModeTitle", "goodExperienceForm", "journalForm",
-                      "journalList",
-                  ):
-                      count = len(re.findall(r'\bid="' + re.escape(required_id) + r'"', source))
-                      if count != 1:
-                          raise SystemExit(f"Expected exactly one id={required_id!r}, found {count}")
-                  tazkiyah_start = source.find('<section class="view" id="view-muhasabah">')
-                  settings_start = source.find('<section class="view" id="view-sanctuary">')
-                  if tazkiyah_start < 0 or settings_start <= tazkiyah_start:
-                      raise SystemExit("Tazkiyah view boundary is missing or misplaced")
-                  tazkiyah = source[tazkiyah_start:settings_start]
-                  if 'id="murakabaCard"' not in tazkiyah or 'id="tasbeehTap"' not in tazkiyah:
-                      raise SystemExit("Murāqabah or Tasbeeh has escaped the Tazkiyah view")
+              tabs = re.findall(r'class="workspace-tab[^"]*" data-view="([^"]+)"', source)
+              if tabs != ["schedule", "challenges", "settings"]:
+                  raise SystemExit(f"Unexpected Cadence tabs: {tabs}")
+              if "<title>Cadence" not in source or "In way To peak" not in source:
+                  raise SystemExit("Cadence branding missing")
+              if "accounts.google.com/gsi/client" not in source or "initTokenClient" not in source:
+                  raise SystemExit("Google OAuth integration missing")
               if not parser.scripts:
                   raise SystemExit(f"No inline JavaScript found in {html_path}")
               for index, script in enumerate(parser.scripts):
@@ -96,23 +85,6 @@ jobs:
                           print(result.stderr)
                           raise SystemExit(result.returncode)
               print(f"JavaScript syntax OK: {html_path} ({len(parser.scripts)} inline scripts)")
-              has_challenge = (
-                  "Understanding Yourself · 7-Day Quit Addiction Challenge" in source
-                  or 'id="socialTitleDisplay">30-Day Digital Reset' in source
-              )
-              has_matching_count = (
-                  'id="socialCount">0 / 7' in source
-                  or 'id="socialCount">0 / 30' in source
-              )
-              if not has_challenge:
-                  raise SystemExit(f"Missing supported new-user challenge in {html_path}")
-              if not has_matching_count:
-                  raise SystemExit(f"Challenge initial count mismatch in {html_path}")
-              if "function isValidUroojBackupState" not in source:
-                  raise SystemExit(f"Safe-import validation missing in {html_path}")
-              if html_path == "index.html" and 'id="fullResetData"' not in source:
-                  raise SystemExit("Full reset control missing in the hosted page")
-
           def luminance(hex_color):
               rgb = [int(hex_color[i:i+2], 16) / 255 for i in (1, 3, 5)]
               rgb = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
@@ -123,10 +95,10 @@ jobs:
               return (values[0] + .05) / (values[1] + .05)
 
           checks = [
-              ("light muted text", "#626B66", "#FDFBF7"),
-              ("light accent text", "#7B5B24", "#FDFBF7"),
-              ("dark muted text", "#A5B0A9", "#151D1A"),
-              ("dark accent text", "#D8B875", "#151D1A"),
+              ("light muted text", "#64748B", "#FFFFFF"),
+              ("light accent text", "#0F172A", "#FFFFFF"),
+              ("dark muted text", "#94A3B8", "#111827"),
+              ("dark accent text", "#F8FAFC", "#111827"),
           ]
           for label, foreground, background in checks:
               ratio = contrast(foreground, background)
