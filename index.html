@@ -3218,9 +3218,21 @@
       /* ======================================================================
          6B. CHALLENGES MANAGEMENT OPERATIONS
          ====================================================================== */
+      function matchesChallenge(challenge, title, type, targetDays) {
+        return String(challenge.title).trim().toLowerCase() === title.trim().toLowerCase()
+          && challenge.type === (type === 'quit' ? 'quit' : 'build')
+          && Number(challenge.targetDays) === Math.max(1, parseInt(targetDays, 10) || 30);
+      }
+
       function createChallenge(title, type, targetDays) {
         const cleanTitle = title.trim();
         if (!cleanTitle) return;
+        const current = getCurrentUser();
+        if (!current) return;
+        if (current.challenges.some(ch => matchesChallenge(ch, cleanTitle, type, targetDays))) {
+          showToast('This challenge is already added.');
+          return;
+        }
 
         updateCurrentUser((user) => {
           user.challenges.unshift({
@@ -3531,9 +3543,13 @@
         const user = getCurrentUser();
         if (!user) return;
 
-        // Render preset cards once if empty
-        if (els.challengePresetsGrid.children.length === 0) {
-          CHALLENGE_PRESETS.forEach(preset => {
+        // Show only presets not already in this user's challenges.
+        els.challengePresetsGrid.replaceChildren();
+        const availablePresets = CHALLENGE_PRESETS.filter(preset =>
+          !user.challenges.some(ch => matchesChallenge(ch, preset.title, preset.type, preset.targetDays)));
+        els.challengePresetsGrid.closest('.presets-strip').classList.toggle('hidden', availablePresets.length === 0);
+        {
+          availablePresets.forEach(preset => {
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'preset-chip';
