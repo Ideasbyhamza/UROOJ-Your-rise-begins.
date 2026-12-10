@@ -2331,6 +2331,12 @@
     .schedule-toolbar .segmented-control { width:100%; }
     .schedule-toolbar .filter-tab { flex:1; justify-content:center; }
     .schedule-section.card { padding:10px; }
+  
+    .today-heading { font-size:calc(13px * var(--font-scale)); margin-bottom:7px; }
+    .schedule-toolbar .filter-tab { font-size:calc(11px * var(--font-scale)); padding:5px 6px; min-height:32px; }
+    .schedule-toolbar .filter-count { font-size:10px; }
+    .schedule-toolbar .toolbar-actions:empty { display:none; }
+    .daily-reset-note { font-size:10px; color:var(--text-secondary); text-align:center; margin:9px 0 0; line-height:1.4; }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2514,13 +2520,12 @@
           <div class="toolbar-actions">
             
 
-            <button type="button" id="clearCompletedBtn" class="btn-clear-completed hidden">
-              Clear completed
-            </button>
+            
           </div>
         </div>
 
         <ul id="taskList" class="task-list"></ul>
+        <p class="daily-reset-note">Tasks reset daily at 03:00 AM.</p>
 
         <div id="emptyState" class="empty-state hidden">
           <div class="empty-icon-wrap" aria-hidden="true">
@@ -3489,7 +3494,7 @@
           user.defaultTasks = INITIAL_DEFAULT_ROUTINE.map(t=>({...t}));
           const names = new Set(INITIAL_DEFAULT_ROUTINE.map(t=>t.title.toLowerCase()));
           const old = new Set(['study','morning mindfulness & stretching (10 mins)','focused study / deep work session','read books (at least 10–15 pages)','physical exercise / outdoor walk','evening reflection & tomorrow planning']);
-          user.tasks = user.tasks.filter(t=> !t.routineManaged && (first || !names.has(t.title.toLowerCase())) && !(first && old.has(t.title.toLowerCase())));
+          user.tasks = first ? user.tasks : [];
           for (const t of INITIAL_DEFAULT_ROUTINE) {
             const existing = user.tasks.find(x=>x.title.toLowerCase()===t.title.toLowerCase());
             if(existing) existing.routineManaged=true;
@@ -3543,7 +3548,7 @@
         els.countAll.textContent = String(totalCount);
         els.countActive.textContent = String(activeCount);
         els.countCompleted.textContent = String(completedCount);
-        els.clearCompletedBtn.classList.toggle('hidden', completedCount === 0);
+        els.clearCompletedBtn?.classList.toggle('hidden', completedCount === 0);
 
         // Sort & Filter Schedule List
         const sortedTasks = [...tasks].sort((a, b) => {
@@ -3876,7 +3881,7 @@
 
         // Load Default Routine & Clear Completed Tasks
         els.loadDefaultsBtn?.addEventListener('click', loadDefaultRoutineIntoSchedule);
-        els.clearCompletedBtn.addEventListener('click', clearCompletedTasks);
+        els.clearCompletedBtn?.addEventListener('click', clearCompletedTasks);
 
         // Challenges Form
         els.addChallengeForm.addEventListener('submit', handleAddChallenge);
