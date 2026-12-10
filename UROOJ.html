@@ -2355,6 +2355,11 @@
     .header-right .streak-badge { font-size:10px; min-height:24px; padding:3px 6px; gap:4px; border-radius:7px; }
     .header-right .streak-flame { font-size:11px; }
     @media(max-width:720px) { .top-header { gap:8px; } .header-right .btn-signout { min-height:36px; } }
+  
+    .header-right .user-name-label { display:block; font-size:10px; font-weight:600; white-space:normal; overflow:visible; text-overflow:clip; max-width:none; overflow-wrap:anywhere; }
+    .header-right .user-control { display:grid; grid-template-columns:20px minmax(0,1fr); align-items:center; gap:4px; max-width:145px; }
+    .header-right .btn-signout { grid-column:1/-1; justify-content:center; }
+    .header-right { max-width:145px; }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
