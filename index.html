@@ -2373,7 +2373,34 @@
     .brand-copy { text-align:left; }
     .header-greeting,.header-date { text-align:left; }
     @media(max-width:380px) { .header-right .user-avatar { display:flex; } .header-right .user-control { gap:4px; } .header-right .btn-signout svg { display:none; } }
-   .header-right .user-avatar { display:inline-flex; align-items:center; justify-content:center; flex:0 0 18px; width:18px; height:18px; border-radius:50%; font-size:10px; } </style>
+   .header-right .user-avatar { display:inline-flex; align-items:center; justify-content:center; flex:0 0 18px; width:18px; height:18px; border-radius:50%; font-size:10px; } 
+    /* Shared visual rhythm across all workspace views */
+    .card { box-sizing:border-box; padding:14px; border-radius:14px; min-width:0; }
+    .card-title { font-size:14px; line-height:1.4; font-weight:650; letter-spacing:-.015em; margin:0; }
+    .today-heading { font-size:13px; text-align:center; margin-bottom:8px; }
+    .composer-heading,.progress-header,.setting-row,.challenge-card-top { align-items:center; gap:10px; }
+    .composer-heading { display:flex; justify-content:space-between; }
+    .nav-tabs-group { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; width:100%; }
+    .nav-tabs-group > button { min-width:0; text-align:center; justify-content:center; font-size:12px; }
+    .schedule-toolbar .segmented-control { display:flex; gap:3px; }
+    .schedule-toolbar .filter-tab { flex:1 1 0; min-width:0; font-size:11px; text-align:center; }
+    .task-item { align-items:center; min-width:0; gap:8px; }
+    .task-center { min-width:0; text-align:left; overflow-wrap:anywhere; }
+    .task-right { align-items:center; justify-content:flex-end; gap:5px; }
+    .progress-stats { text-align:right; font-variant-numeric:tabular-nums; }
+    .progress-track { border-radius:99px; overflow:hidden; }
+    .challenge-title { font-size:13px; line-height:1.4; overflow-wrap:anywhere; }
+    .challenge-meta-row { align-items:center; font-variant-numeric:tabular-nums; }
+    .challenge-actions { align-items:center; gap:6px; }
+    .setting-info { min-width:0; text-align:left; }
+    .setting-row { padding-block:12px; }
+    .default-task-row-left { min-width:0; overflow-wrap:anywhere; }
+    .default-task-row-right { flex-shrink:0; }
+    .header-right .user-control { box-sizing:border-box; }
+    .header-right .user-name-label { line-height:1.25; }
+    .daily-reset-note { font-size:10px; text-align:center; }
+    @media(max-width:600px) { .card { padding:12px; } .schedule-section.card { padding:10px; } .top-header { gap:8px; } .challenge-card-top { gap:6px; } }
+  </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
