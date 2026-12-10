@@ -2337,6 +2337,24 @@
     .schedule-toolbar .filter-count { font-size:10px; }
     .schedule-toolbar .toolbar-actions:empty { display:none; }
     .daily-reset-note { font-size:10px; color:var(--text-secondary); text-align:center; margin:9px 0 0; line-height:1.4; }
+  
+    /* Refined compact brand header */
+    .top-header { grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:10px; margin-bottom:10px; padding:4px 0; }
+    .header-brand-row { gap:7px; align-items:center; }
+    .header-brand-row .brand-mark { width:30px; height:30px; font-size:19px; border-radius:8px; flex-shrink:0; }
+    .brand-copy { gap:2px; }
+    .brand-name { font-size:calc(14px * var(--font-scale)); font-weight:650; line-height:1.15; }
+    .brand-slogan { font-size:10px; line-height:1.2; }
+    .header-greeting { font-size:calc(13px * var(--font-scale)); margin:7px 0 2px; line-height:1.3; }
+    .header-date { font-size:10px; line-height:1.3; }
+    .header-right { gap:4px; justify-items:stretch; }
+    .header-right .user-control { padding:0; gap:4px; min-height:30px; }
+    .header-right .user-avatar { width:20px; height:20px; font-size:10px; }
+    .header-right .btn-signout { font-size:10px; min-height:30px; padding:4px 6px; gap:4px; }
+    .header-right .btn-signout svg { width:12px; height:12px; }
+    .header-right .streak-badge { font-size:10px; min-height:24px; padding:3px 6px; gap:4px; border-radius:7px; }
+    .header-right .streak-flame { font-size:11px; }
+    @media(max-width:720px) { .top-header { gap:8px; } .header-right .btn-signout { min-height:36px; } }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
