@@ -2323,6 +2323,14 @@
     .task-checkbox { border-radius:50%; }
     .task-item.is-completed .task-checkbox { animation:checkBounce .32s var(--ease-spring); }
     @media(prefers-reduced-motion:reduce) { .task-item,.task-checkbox { animation:none !important; transition:none !important; } }
+  
+    .header-right .user-control { order:-1; font-size:10px; }
+    .header-right .btn-signout,.header-right .streak-badge { font-size:10px; }
+    .today-heading { text-align:center; margin:0 0 10px; }
+    .schedule-toolbar { flex-direction:column; align-items:stretch; }
+    .schedule-toolbar .segmented-control { width:100%; }
+    .schedule-toolbar .filter-tab { flex:1; justify-content:center; }
+    .schedule-section.card { padding:10px; }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2486,7 +2494,7 @@
          ====================================================================== -->
     <div id="scheduleView" class="view-panel">
       <!-- Schedule List & Segmented Filters -->
-      <section class="schedule-section" aria-label="Daily schedule list">
+      <section class="schedule-section card" aria-label="Daily schedule list"><h2 class="card-title today-heading">Today’s Tasks</h2>
         <div class="schedule-toolbar">
           <div class="segmented-control" role="tablist" aria-label="Filter schedule tasks">
             <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
@@ -2504,13 +2512,7 @@
           </div>
 
           <div class="toolbar-actions">
-            <button type="button" id="loadDefaultsBtn" class="btn-secondary-sm" title="Add your configured default routine tasks to today's schedule">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 4 23 10 17 10"></polyline>
-                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-              </svg>
-              <span>Load Default Routine</span>
-            </button>
+            
 
             <button type="button" id="clearCompletedBtn" class="btn-clear-completed hidden">
               Clear completed
@@ -2535,12 +2537,12 @@
             </svg>
           </div>
           <h3 id="emptyStateTitle" class="empty-title">Your schedule is clear</h3>
-          <p id="emptyStateDesc" class="empty-desc">Add a task or load your default routine.</p>
+          <p id="emptyStateDesc" class="empty-desc">Add a task to your schedule.</p>
         </div>
       </section>
       <!-- Add Task Panel -->
       <section class="card add-task-card" aria-label="Add new scheduled task">
-        <div class="composer-heading"><h2 class="card-title">Today's tasks</h2><button type="button" class="composer-toggle" aria-expanded="false" aria-controls="addTaskFormBody">+ Add task</button></div><div id="addTaskFormBody" class="composer-body hidden"><form id="addTaskForm" class="add-task-form" novalidate>
+        <div class="composer-heading"><h2 class="card-title">Add Task</h2><button type="button" class="composer-toggle" aria-expanded="false" aria-controls="addTaskFormBody">+ Add task</button></div><div id="addTaskFormBody" class="composer-body hidden"><form id="addTaskForm" class="add-task-form" novalidate>
           <div class="field-col field-title">
             <label for="taskTitleInput">Task Description</label>
             <input
@@ -2751,9 +2753,7 @@
             <h2 class="card-title">Default Daily Routine Tasks</h2>
             <p class="section-subtitle">Configure recurring foundational tasks that can be loaded into your daily schedule anytime.</p>
           </div>
-          <button type="button" id="applyDefaultsNowBtn" class="btn-secondary-sm">
-            <span>Add All to Today's Schedule</span>
-          </button>
+          
         </div>
 
 
@@ -2789,15 +2789,8 @@
       };
 
       // Universal, inclusive default daily tasks for all users
-      const INITIAL_DEFAULT_ROUTINE = [
-        { id: 'def_prayer_1', title: 'Prayer 1', time: '05:30', priority: 'high' },
-        { id: 'def_study', title: 'Study', time: '09:00', priority: 'medium' },
-        { id: 'def_prayer_2', title: 'Prayer 2', time: '13:00', priority: 'high' },
-        { id: 'def_book', title: 'Book Reading', time: '14:30', priority: 'medium' },
-        { id: 'def_prayer_3', title: 'Prayer 3', time: '16:30', priority: 'high' },
-        { id: 'def_prayer_4', title: 'Prayer 4', time: '18:30', priority: 'high' },
-        { id: 'def_prayer_5', title: 'Prayer 5', time: '20:30', priority: 'high' }
-      ];
+      const INITIAL_DEFAULT_ROUTINE = [{"id":"routine_0","title":"Prayer 1","time":"05:30","priority":"high"},{"id":"routine_1","title":"Running","time":"06:30","priority":"medium"},{"id":"routine_2","title":"Prayer 2","time":"13:00","priority":"high"},{"id":"routine_3","title":"Prayer 3","time":"16:30","priority":"high"},{"id":"routine_4","title":"Prayer 4","time":"18:30","priority":"high"},{"id":"routine_5","title":"Walking","time":"19:00","priority":"medium"},{"id":"routine_6","title":"Prayer 5","time":"20:30","priority":"high"},{"id":"routine_7","title":"Book Reading","time":"21:00","priority":"medium"}];
+
 
       // Universal personal consistency & habit-breaking challenge templates
       const CHALLENGE_PRESETS = [
@@ -3482,7 +3475,34 @@
       /* ======================================================================
          7. UI RENDERING ENGINE
          ====================================================================== */
+      function routineDay() {
+        const d = new Date();
+        if (d.getHours() < 3) d.setDate(d.getDate()-1);
+        return getLocalMidnightDateString(d);
+      }
+      function refreshDailyRoutine() {
+        const current = getCurrentUser();
+        if (!current || current.routineDay === routineDay()) return false;
+        updateCurrentUser(user => {
+          const day = routineDay();
+          const first = !user.routineDay;
+          user.defaultTasks = INITIAL_DEFAULT_ROUTINE.map(t=>({...t}));
+          const names = new Set(INITIAL_DEFAULT_ROUTINE.map(t=>t.title.toLowerCase()));
+          const old = new Set(['study','morning mindfulness & stretching (10 mins)','focused study / deep work session','read books (at least 10–15 pages)','physical exercise / outdoor walk','evening reflection & tomorrow planning']);
+          user.tasks = user.tasks.filter(t=> !t.routineManaged && (first || !names.has(t.title.toLowerCase())) && !(first && old.has(t.title.toLowerCase())));
+          for (const t of INITIAL_DEFAULT_ROUTINE) {
+            const existing = user.tasks.find(x=>x.title.toLowerCase()===t.title.toLowerCase());
+            if(existing) existing.routineManaged=true;
+            else user.tasks.push({...t,id:'daily_'+day+'_'+t.id,routineManaged:true,completed:false,createdAt:Date.now()});
+          }
+          user.routineDay=day;
+        });
+        return true;
+      }
+      setInterval(()=>{if(refreshDailyRoutine()) renderWorkspace();},15000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden && refreshDailyRoutine()) renderWorkspace();});
       function renderWorkspace() {
+        refreshDailyRoutine();
         const user = getCurrentUser();
         if (!user) return;
 
@@ -3552,7 +3572,7 @@
 
           if (totalTasksCount === 0) {
             els.emptyStateTitle.textContent = 'Your schedule is clear';
-            els.emptyStateDesc.textContent = 'Add a task below or click "+ Load Default Routine" to populate your daily schedule.';
+            els.emptyStateDesc.textContent = 'Add a task below.';
           } else if (state.currentFilter === 'active') {
             els.emptyStateTitle.textContent = 'All caught up!';
             els.emptyStateDesc.textContent = 'Every scheduled task has been completed. Enjoy your momentum.';
@@ -3855,7 +3875,7 @@
         });
 
         // Load Default Routine & Clear Completed Tasks
-        els.loadDefaultsBtn.addEventListener('click', loadDefaultRoutineIntoSchedule);
+        els.loadDefaultsBtn?.addEventListener('click', loadDefaultRoutineIntoSchedule);
         els.clearCompletedBtn.addEventListener('click', clearCompletedTasks);
 
         // Challenges Form
@@ -3870,7 +3890,7 @@
           btn.addEventListener('click', () => setFontSizeScale(btn.dataset.size));
         });
         els.addDefaultTaskForm?.addEventListener('submit', handleAddDefaultTask);
-        els.applyDefaultsNowBtn.addEventListener('click', () => {
+        els.applyDefaultsNowBtn?.addEventListener('click', () => {
           loadDefaultRoutineIntoSchedule();
           switchWorkspaceView('schedule');
         });
