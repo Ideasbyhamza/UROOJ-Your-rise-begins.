@@ -2249,6 +2249,21 @@
       .composer-toggle { flex-shrink:0; }
     }
 
+  
+    /* Compact header: brand left, account and streak right. */
+    .top-header { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:12px; }
+    .header-left { min-width:0; flex:1; }
+    .header-right { display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:6px; flex-shrink:0; }
+    .header-right .user-control { max-width:none; }
+    @media(max-width:720px) {
+      .top-header { flex-direction:row; align-items:center; gap:8px; }
+      .header-brand-row { gap:8px; }
+      .header-right { gap:4px; }
+      .header-right .user-name-label { display:none; }
+      .header-right .btn-signout { min-height:36px; padding:6px 8px; }
+      .header-right .streak-badge { white-space:nowrap; font-size:11px; }
+      .header-right .user-control { min-height:36px; }
+    }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2414,69 +2429,6 @@
          VIEW 1: DAILY SCHEDULE
          ====================================================================== -->
     <div id="scheduleView" class="view-panel">
-      <!-- Daily Progress Section -->
-      <section class="card progress-card" aria-label="Daily completion progress">
-        <div class="progress-header">
-          <div class="progress-title-group">
-            <h2 class="card-title">Daily Progress</h2>
-          </div>
-          <div id="progressStats" class="progress-stats">
-            <strong>0 of 0</strong> completed — <strong>0%</strong>
-          </div>
-        </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
-      </section>
-
-      <!-- Add Task Panel -->
-      <section class="card add-task-card" aria-label="Add new scheduled task">
-        <div class="composer-heading"><h2 class="card-title">Today's tasks</h2><button type="button" class="composer-toggle" aria-expanded="false" aria-controls="addTaskFormBody">+ Add task</button></div><div id="addTaskFormBody" class="composer-body hidden"><form id="addTaskForm" class="add-task-form" novalidate>
-          <div class="field-col field-title">
-            <label for="taskTitleInput">Task Description</label>
-            <input
-              type="text"
-              id="taskTitleInput"
-              class="task-input"
-              placeholder="What needs your focus today?"
-              maxlength="140"
-              autocomplete="off"
-            />
-          </div>
-
-          <div class="field-col">
-            <label for="taskTimeInput">Time</label>
-            <input
-              type="time"
-              id="taskTimeInput"
-              class="task-input"
-            />
-          </div>
-
-          <div class="field-col">
-            <label for="taskPriorityInput">Priority</label>
-            <div class="select-wrapper">
-              <select id="taskPriorityInput" class="task-input">
-                <option value="low">Low</option>
-                <option value="medium" selected>Medium</option>
-                <option value="high">High</option>
-              </select>
-              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-add">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <span>Add Task</span>
-          </button>
-        </form></div>
-      </section>
-
       <!-- Schedule List & Segmented Filters -->
       <section class="schedule-section" aria-label="Daily schedule list">
         <div class="schedule-toolbar">
@@ -2530,6 +2482,70 @@
           <p id="emptyStateDesc" class="empty-desc">Add a task or load your default routine.</p>
         </div>
       </section>
+      <!-- Add Task Panel -->
+      <section class="card add-task-card" aria-label="Add new scheduled task">
+        <div class="composer-heading"><h2 class="card-title">Today's tasks</h2><button type="button" class="composer-toggle" aria-expanded="false" aria-controls="addTaskFormBody">+ Add task</button></div><div id="addTaskFormBody" class="composer-body hidden"><form id="addTaskForm" class="add-task-form" novalidate>
+          <div class="field-col field-title">
+            <label for="taskTitleInput">Task Description</label>
+            <input
+              type="text"
+              id="taskTitleInput"
+              class="task-input"
+              placeholder="What needs your focus today?"
+              maxlength="140"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-col">
+            <label for="taskTimeInput">Time</label>
+            <input
+              type="time"
+              id="taskTimeInput"
+              class="task-input"
+            />
+          </div>
+
+          <div class="field-col">
+            <label for="taskPriorityInput">Priority</label>
+            <div class="select-wrapper">
+              <select id="taskPriorityInput" class="task-input">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Task</span>
+          </button>
+        </form></div>
+      </section>
+
+      <!-- Daily Progress Section -->
+      <section class="card progress-card" aria-label="Daily completion progress">
+        <div class="progress-header">
+          <div class="progress-title-group">
+            <h2 class="card-title">Daily Progress</h2>
+          </div>
+          <div id="progressStats" class="progress-stats">
+            <strong>0 of 0</strong> completed — <strong>0%</strong>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </section>
+
+
     </div>
 
     <!-- ======================================================================
@@ -2684,42 +2700,7 @@
           </button>
         </div>
 
-        <div class="composer-heading"><h2 class="card-title">Default routine</h2><button type="button" class="composer-toggle" aria-expanded="false" aria-controls="addDefaultTaskFormBody">+ Add task</button></div><div id="addDefaultTaskFormBody" class="composer-body hidden"><form id="addDefaultTaskForm" class="default-task-form" novalidate>
-          <div class="field-col field-title">
-            <label for="defaultTaskTitleInput">Default Task Title</label>
-            <input
-              type="text"
-              id="defaultTaskTitleInput"
-              class="task-input"
-              placeholder="e.g., Read Books (20 mins), Focused Study, Exercise"
-              maxlength="120"
-              autocomplete="off"
-            />
-          </div>
 
-          <div class="field-col">
-            <label for="defaultTaskTimeInput">Time</label>
-            <input type="time" id="defaultTaskTimeInput" class="task-input" value="08:00" />
-          </div>
-
-          <div class="field-col">
-            <label for="defaultTaskPriorityInput">Priority</label>
-            <div class="select-wrapper">
-              <select id="defaultTaskPriorityInput" class="task-input">
-                <option value="low">Low</option>
-                <option value="medium" selected>Medium</option>
-                <option value="high">High</option>
-              </select>
-              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-add">
-            <span>Save Default</span>
-          </button>
-        </form></div>
 
         <ul id="defaultTasksList" class="default-tasks-list"></ul>
       </section>
@@ -3816,7 +3797,7 @@
         els.fontSizeBtns.forEach(btn => {
           btn.addEventListener('click', () => setFontSizeScale(btn.dataset.size));
         });
-        els.addDefaultTaskForm.addEventListener('submit', handleAddDefaultTask);
+        els.addDefaultTaskForm?.addEventListener('submit', handleAddDefaultTask);
         els.applyDefaultsNowBtn.addEventListener('click', () => {
           loadDefaultRoutineIntoSchedule();
           switchWorkspaceView('schedule');
