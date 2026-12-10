@@ -2318,6 +2318,11 @@
     .preset-chip-title { font-size:12px; line-height:1.35; }
     .section-header-card { padding:10px 12px; }
     @media(max-width:720px) { .presets-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .challenge-card { padding:10px; } }
+  
+    .task-item { border-radius:14px; }
+    .task-checkbox { border-radius:50%; }
+    .task-item.is-completed .task-checkbox { animation:checkBounce .32s var(--ease-spring); }
+    @media(prefers-reduced-motion:reduce) { .task-item,.task-checkbox { animation:none !important; transition:none !important; } }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2913,6 +2918,10 @@
         if (!Array.isArray(user.defaultTasks)) {
           user.defaultTasks = INITIAL_DEFAULT_ROUTINE.map(item => ({ ...item }));
         }
+        const legacyTitles = ['Morning Mindfulness & Stretching (10 mins)','Focused Study / Deep Work Session','Read Books (At least 10–15 pages)','Physical Exercise / Outdoor Walk','Evening Reflection & Tomorrow Planning'];
+        if (user.defaultTasks.length === 5 && user.defaultTasks.every((t,i) => t.id === 'def_'+(i+1) && t.title === legacyTitles[i])) {
+          user.defaultTasks = INITIAL_DEFAULT_ROUTINE.map(item => ({ ...item }));
+        }
         if (!user.preferences || typeof user.preferences !== 'object') {
           user.preferences = { ...DEFAULT_PREFERENCES };
         }
@@ -3237,6 +3246,7 @@
       }
 
       function toggleTaskCompletion(taskId) {
+        const before = new Map(Array.from(els.taskList.children, el => [el.dataset.id, el.getBoundingClientRect()]));
         updateCurrentUser((user) => {
           const task = user.tasks.find(t => t.id === taskId);
           if (task) {
@@ -3244,6 +3254,14 @@
           }
         });
         renderWorkspace();
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          Array.from(els.taskList.children).forEach(el => {
+            const old = before.get(el.dataset.id);
+            if (!old || !el.animate) return;
+            const delta = old.top - el.getBoundingClientRect().top;
+            if (delta) el.animate([{transform:'translateY('+delta+'px)'},{transform:'translateY(0)'}], {duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+          });
+        }
       }
 
       function deleteTask(taskId, listItemEl) {
