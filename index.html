@@ -2305,6 +2305,19 @@
     .header-date { display:block; font-size:11px; color:var(--text-secondary); line-height:1.4; }
     .top-header { align-items:start; }
     .header-right { align-self:start; }
+  
+    .challenges-grid { gap:8px; }
+    .challenge-card { padding:10px 12px; gap:8px; border-radius:9px; box-shadow:none; }
+    .challenge-card-header,.challenge-card-top { gap:6px; margin-bottom:4px; }
+    .challenge-title { font-size:calc(12px * var(--font-scale)); line-height:1.35; }
+    .challenge-meta-row,.challenge-type-badge,.preset-chip-meta,.preset-tag { font-size:10px; }
+    .challenge-actions { gap:6px; margin-top:6px; }
+    .challenge-actions button { font-size:11px; min-height:36px; padding:6px 9px; }
+    .challenge-days-grid { gap:3px; }
+    .presets-grid .preset-chip { padding:7px 9px !important; gap:4px !important; }
+    .preset-chip-title { font-size:12px; line-height:1.35; }
+    .section-header-card { padding:10px 12px; }
+    @media(max-width:720px) { .presets-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .challenge-card { padding:10px; } }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2772,11 +2785,13 @@
 
       // Universal, inclusive default daily tasks for all users
       const INITIAL_DEFAULT_ROUTINE = [
-        { id: 'def_1', title: 'Morning Mindfulness & Stretching (10 mins)', time: '07:00', priority: 'medium' },
-        { id: 'def_2', title: 'Focused Study / Deep Work Session', time: '09:30', priority: 'high' },
-        { id: 'def_3', title: 'Read Books (At least 10–15 pages)', time: '13:00', priority: 'medium' },
-        { id: 'def_4', title: 'Physical Exercise / Outdoor Walk', time: '17:30', priority: 'medium' },
-        { id: 'def_5', title: 'Evening Reflection & Tomorrow Planning', time: '21:00', priority: 'low' }
+        { id: 'def_prayer_1', title: 'Prayer 1', time: '05:30', priority: 'high' },
+        { id: 'def_study', title: 'Study', time: '09:00', priority: 'medium' },
+        { id: 'def_prayer_2', title: 'Prayer 2', time: '13:00', priority: 'high' },
+        { id: 'def_book', title: 'Book Reading', time: '14:30', priority: 'medium' },
+        { id: 'def_prayer_3', title: 'Prayer 3', time: '16:30', priority: 'high' },
+        { id: 'def_prayer_4', title: 'Prayer 4', time: '18:30', priority: 'high' },
+        { id: 'def_prayer_5', title: 'Prayer 5', time: '20:30', priority: 'high' }
       ];
 
       // Universal personal consistency & habit-breaking challenge templates
