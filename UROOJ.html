@@ -2264,6 +2264,38 @@
       .header-right .streak-badge { white-space:nowrap; font-size:11px; }
       .header-right .user-control { min-height:36px; }
     }
+  
+    /* Dense task list and balanced header. */
+    .top-header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; }
+    .header-brand-row { align-items:center; gap:10px; }
+    .header-right { display:grid; justify-items:stretch; align-content:center; gap:5px; }
+    .header-right .streak-badge,.header-right .user-control { width:100%; justify-content:center; margin:0; }
+    .date-eyebrow { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+    .task-list { gap:5px; }
+    .task-item { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:8px; padding:5px 9px; min-height:44px; border-radius:8px; box-shadow:none; animation:none; }
+    .task-left { grid-column:1; grid-row:1; gap:6px; }
+    .task-center { grid-column:2; grid-row:1; order:0; padding:0; min-width:0; }
+    .task-right { grid-column:3; grid-row:1; gap:4px; margin:0; }
+    .task-title { font-size:calc(12px * var(--font-scale)); line-height:1.35; font-weight:500; overflow-wrap:anywhere; }
+    .task-time { font-size:10px; padding:2px 4px; gap:3px; background:transparent; }
+    .task-checkbox { width:24px; height:24px; border-radius:6px; }
+    .task-checkbox::before { content:""; position:absolute; inset:-8px; }
+    .task-item .btn-delete { width:30px; height:32px; opacity:1; }
+    .task-item .priority-badge { height:18px; font-size:9px; padding:0 4px; letter-spacing:0; }
+    .task-item.is-completed { opacity:.75; }
+    @media(max-width:720px) {
+      .top-header { gap:8px; }
+      .header-brand-row { gap:8px; }
+      .header-brand-row .brand-mark { width:36px; height:36px; font-size:22px; }
+      .page-heading { font-size:calc(15px * var(--font-scale)); }
+      .header-right .streak-badge,.header-right .user-control { min-height:32px; padding:3px 6px; }
+      .header-right .btn-signout { min-height:32px; }
+      .task-item { gap:5px; padding:4px 7px; }
+      .task-time svg { display:none; }
+      .task-item .priority-badge { font-size:9px; }
+      .task-item .priority-dot { display:none; }
+      .task-item .btn-delete { width:28px; }
+    }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3456,6 +3488,7 @@
 
         // Sort & Filter Schedule List
         const sortedTasks = [...tasks].sort((a, b) => {
+          if (Boolean(a.completed) !== Boolean(b.completed)) return Number(Boolean(a.completed)) - Number(Boolean(b.completed));
           if (a.time && b.time) return a.time.localeCompare(b.time);
           if (a.time && !b.time) return -1;
           if (!a.time && b.time) return 1;
@@ -3480,7 +3513,7 @@
 
           if (totalTasksCount === 0) {
             els.emptyStateTitle.textContent = 'Your schedule is clear';
-            els.emptyStateDesc.textContent = 'Add a task above or click "+ Load Default Routine" to populate your daily schedule.';
+            els.emptyStateDesc.textContent = 'Add a task below or click "+ Load Default Routine" to populate your daily schedule.';
           } else if (state.currentFilter === 'active') {
             els.emptyStateTitle.textContent = 'All caught up!';
             els.emptyStateDesc.textContent = 'Every scheduled task has been completed. Enjoy your momentum.';
