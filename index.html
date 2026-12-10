@@ -2296,6 +2296,15 @@
       .task-item .priority-dot { display:none; }
       .task-item .btn-delete { width:28px; }
     }
+  
+    .header-brand-row { align-items:center; gap:9px; }
+    .brand-copy { display:flex; flex-direction:column; justify-content:center; gap:2px; min-width:0; }
+    .brand-name { font-size:calc(16px * var(--font-scale)); font-weight:700; line-height:1.15; letter-spacing:-.02em; }
+    .brand-slogan { font-size:11px; color:var(--text-secondary); line-height:1.2; }
+    .header-greeting { margin:10px 0 2px; text-align:left; font-size:calc(15px * var(--font-scale)); }
+    .header-date { display:block; font-size:11px; color:var(--text-secondary); line-height:1.4; }
+    .top-header { align-items:start; }
+    .header-right { align-self:start; }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2389,16 +2398,13 @@
       <div class="header-left">
         <div class="header-brand-row">
           <div class="brand-mark brand-mark--header" title="Cadence" aria-hidden="true">C</div>
-          <div>
-            <div class="date-eyebrow">
-              <span style="font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em;">Cadence</span>
-              <span class="date-dot" aria-hidden="true"></span>
-              <time id="formattedDate">Tuesday, December 8</time>
-            </div>
-            <p style="font-size:11px;color:var(--text-secondary);margin:2px 0;">In way To peak</p>
-            <h1 id="greetingHeading" class="page-heading">Good morning, User</h1>
+          <div class="brand-copy">
+            <div class="brand-name">Cadence</div>
+            <div class="brand-slogan">In way To peak</div>
           </div>
         </div>
+        <h1 id="greetingHeading" class="page-heading header-greeting">Good morning, User</h1>
+        <time id="formattedDate" class="header-date">Thursday, December 10</time>
       </div>
 
       <div class="header-right">
