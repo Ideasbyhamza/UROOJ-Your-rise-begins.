@@ -2372,8 +2372,8 @@
     .header-brand-row { align-items:center; min-height:36px; }
     .brand-copy { text-align:left; }
     .header-greeting,.header-date { text-align:left; }
-    @media(max-width:380px) { .header-right .user-avatar { display:none; } .header-right .user-control { gap:4px; } .header-right .btn-signout svg { display:none; } }
-  </style>
+    @media(max-width:380px) { .header-right .user-avatar { display:flex; } .header-right .user-control { gap:4px; } .header-right .btn-signout svg { display:none; } }
+   .header-right .user-avatar { display:inline-flex; align-items:center; justify-content:center; flex:0 0 18px; width:18px; height:18px; border-radius:50%; font-size:10px; } </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
