@@ -2360,6 +2360,19 @@
     .header-right .user-control { display:grid; grid-template-columns:20px minmax(0,1fr); align-items:center; gap:4px; max-width:145px; }
     .header-right .btn-signout { grid-column:1/-1; justify-content:center; }
     .header-right { max-width:145px; }
+  
+    /* Balanced single-row account tile */
+    .top-header { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto); align-items:start; gap:10px; }
+    .header-right { max-width: min(48vw,240px); justify-items:stretch; gap:5px; }
+    .header-right .user-control { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; justify-content:center; max-width:none; width:100%; gap:5px; padding:3px 5px; }
+    .header-right .user-name-label { display:block; min-width:0; font-size:10px; line-height:1.3; text-align:left; font-weight:600; overflow-wrap:anywhere; }
+    .header-right .user-avatar { flex-shrink:0; width:18px; height:18px; }
+    .header-right .btn-signout { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; font-size:10px; white-space:nowrap; padding:4px 5px; min-height:30px; }
+    .header-right .streak-badge { box-sizing:border-box; width:100%; justify-content:center; text-align:center; }
+    .header-brand-row { align-items:center; min-height:36px; }
+    .brand-copy { text-align:left; }
+    .header-greeting,.header-date { text-align:left; }
+    @media(max-width:380px) { .header-right .user-avatar { display:none; } .header-right .user-control { gap:4px; } .header-right .btn-signout svg { display:none; } }
   </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
